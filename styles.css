@@ -2589,3 +2589,84 @@ body.is-prototype-open {
 :root[data-theme="dark"] .signup-dialog {
   background-image: var(--ruido);
 }
+
+/* ---------- Portada: rotador de plataformas ---------- */
+
+/* Frase completa: oculta a la vista, disponible para lectores de pantalla. */
+.platform-sentence {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.platform-rotator {
+  display: grid;
+  min-width: 0;
+}
+
+.platform-label {
+  font-family: var(--font-secondary);
+  font-size: clamp(1.05rem, 1.6vw, 1.5rem);
+  letter-spacing: normal !important;
+}
+
+/* La máscara y cada palabra miden lo mismo: una línea, con sitio para la g y la y. */
+.platform-window,
+.platform-track > span {
+  display: block;
+  height: 1.24em;
+}
+
+.platform-window {
+  overflow: hidden;
+  color: var(--text);
+  font-family: "UN-BREAK", "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(3.5rem, 8vw, 8rem);
+  line-height: 1;
+}
+
+.platform-track {
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.platform-track > span {
+  padding-block: 0.12em;
+  letter-spacing: -0.08em !important;
+  white-space: nowrap;
+  font-variation-settings: "SCRL" 0;
+  transition: font-variation-settings 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* La palabra que se va se rompe un poco; la que entra llega limpia. */
+.platform-track > span.is-leaving {
+  font-variation-settings: "SCRL" 40;
+}
+
+/* Vuelta al principio sin que se vea. */
+.platform-track.is-resetting,
+.platform-track.is-resetting > span {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .platform-rotator {
+    display: none;
+  }
+
+  .platform-sentence {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    font-size: clamp(1.6rem, 3.2vw, 3rem);
+    line-height: 1.1;
+  }
+}

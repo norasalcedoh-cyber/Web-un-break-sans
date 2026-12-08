@@ -305,3 +305,55 @@ document.querySelector(".try-reset").addEventListener("click", () => {
   updateTryAxes();
 });
 updateTryAxes();
+
+// Portada: la palabra de la plataforma rueda hacia arriba, una línea cada vez.
+const platformTrack = document.querySelector(".platform-track");
+const platformWords = [...platformTrack.children];
+const PLATFORM_MOVE = 500;
+const PLATFORM_HOLD = 800;
+let platformIndex = 0;
+let platformTimer = 0;
+
+function placePlatform() {
+  const line = platformWords[0].getBoundingClientRect().height;
+  platformTrack.style.transform = `translateY(${-platformIndex * line}px)`;
+}
+
+// Cambia de posición sin transición (reinicio del bucle y cambios de tamaño).
+function jumpPlatform(index) {
+  platformTrack.classList.add("is-resetting");
+  platformIndex = index;
+  platformWords.forEach((word) => word.classList.remove("is-leaving"));
+  placePlatform();
+  void platformTrack.offsetHeight;
+  platformTrack.classList.remove("is-resetting");
+}
+
+// La última palabra repite la primera: al llegar a ella se vuelve al inicio.
+function settlePlatform() {
+  if (platformIndex === platformWords.length - 1) jumpPlatform(0);
+}
+
+function movePlatform() {
+  settlePlatform();
+  platformWords[platformIndex].classList.add("is-leaving");
+  platformIndex += 1;
+  platformWords[platformIndex].classList.remove("is-leaving");
+  placePlatform();
+  platformTimer = setTimeout(() => {
+    settlePlatform();
+    platformTimer = setTimeout(movePlatform, PLATFORM_HOLD);
+  }, PLATFORM_MOVE);
+}
+
+function runPlatformRotator() {
+  clearTimeout(platformTimer);
+  settlePlatform();
+  if (document.hidden || reducedMotion.matches) return;
+  platformTimer = setTimeout(movePlatform, PLATFORM_HOLD);
+}
+
+window.addEventListener("resize", () => jumpPlatform(platformIndex));
+document.addEventListener("visibilitychange", runPlatformRotator);
+reducedMotion.addEventListener("change", runPlatformRotator);
+runPlatformRotator();
