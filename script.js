@@ -1,0 +1,291 @@
+const themeToggle = document.querySelector(".theme-toggle");
+function updateThemeButton() {
+  const isDark = document.documentElement.dataset.theme === "dark";
+  themeToggle.setAttribute("aria-checked", String(isDark));
+}
+themeToggle.addEventListener("click", () => {
+  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem("unbreak-theme", theme); } catch { /* Storage is optional. */ }
+  updateThemeButton();
+});
+updateThemeButton();
+
+const panels = [...document.querySelectorAll(".panel")];
+const nextButton = document.querySelector(".axis-symbol");
+const topMeta = document.querySelector(".fixed-meta");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+// Animate SVG primitives directly: CSS cannot interpolate a filter list
+// containing url(). Each visible text has its own independent ink animation.
+const inkNS = "http://www.w3.org/2000/svg";
+const inkSVG = document.createElementNS(inkNS, "svg");
+inkSVG.setAttribute("aria-hidden", "true");
+inkSVG.setAttribute("width", "0");
+inkSVG.setAttribute("height", "0");
+inkSVG.style.position = "absolute";
+const inkDefs = document.createElementNS(inkNS, "defs");
+inkSVG.append(inkDefs);
+document.body.append(inkSVG);
+const revealTargets = [...document.querySelectorAll(
+  ".story .section-title",
+)];
+const inkAnimations = new Map();
+let textObserver;
+let inkFrame = 0;
+let inkSequence = 0;
+
+function finishInk(element, animation) {
+  element.style.removeProperty("filter");
+  animation.filter.remove();
+  inkAnimations.delete(element);
+}
+
+function renderInk(now) {
+  inkFrame = 0;
+  let hasRunningAnimation = false;
+  inkAnimations.forEach((animation, element) => {
+    if (!Number.isFinite(animation.start)) return;
+    const progress = Math.max(0, Math.min(1, (now - animation.start) / 1400));
+    // Smooth start and finish, with most of the definition in the middle.
+    const remaining = 1 - progress * progress * (3 - 2 * progress);
+    animation.blur.setAttribute("stdDeviation", (animation.size * 0.095 * remaining).toFixed(3));
+    animation.warp.setAttribute("scale", (animation.size * 0.22 * remaining).toFixed(3));
+    // Fade the alpha threshold back to the identity matrix too. Leaving it
+    // strong until cleanup caused the final jump from thick to crisp edges.
+    animation.contrast.setAttribute("values",
+      `1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 ${1 + 17 * remaining} ${-7 * remaining}`);
+    if (progress === 1) finishInk(element, animation);
+    else hasRunningAnimation = true;
+  });
+  if (hasRunningAnimation) inkFrame = requestAnimationFrame(renderInk);
+}
+
+function prepareInk(element) {
+  const filter = document.createElementNS(inkNS, "filter");
+  const id = "ink-reveal-" + inkSequence++;
+  filter.setAttribute("id", id);
+  filter.setAttribute("x", "-25%");
+  filter.setAttribute("y", "-50%");
+  filter.setAttribute("width", "150%");
+  filter.setAttribute("height", "200%");
+  filter.setAttribute("color-interpolation-filters", "sRGB");
+  filter.innerHTML = '<feTurbulence type="fractalNoise" baseFrequency="0.025 0.07" numOctaves="2" seed="8" result="noise" />'
+    + '<feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" />'
+    + '<feGaussianBlur stdDeviation="0" />'
+    + '<feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" />';
+  inkDefs.append(filter);
+  const animation = {
+    filter,
+    blur: filter.querySelector("feGaussianBlur"),
+    warp: filter.querySelector("feDisplacementMap"),
+    contrast: filter.querySelector("feColorMatrix"),
+    size: parseFloat(getComputedStyle(element).fontSize),
+    start: Infinity,
+  };
+  inkAnimations.set(element, animation);
+  element.style.filter = "url(#" + id + ")";
+  // Set the initial silhouette before the next paint.
+  animation.blur.setAttribute("stdDeviation", animation.size * 0.095);
+  animation.warp.setAttribute("scale", animation.size * 0.22);
+}
+
+function setupTextReveals() {
+  textObserver?.disconnect();
+  cancelAnimationFrame(inkFrame);
+  inkFrame = 0;
+  inkAnimations.forEach((animation, element) => finishInk(element, animation));
+  if (reducedMotion.matches || !("IntersectionObserver" in window)) return;
+  textObserver = new IntersectionObserver((entries) => {
+    entries.filter((entry) => !entry.isIntersecting).forEach((entry) => {
+      const animation = inkAnimations.get(entry.target);
+      // Re-arm after leaving the reading area, without restarting on every
+      // scroll event while the visitor is reading the same title.
+      if (animation && !Number.isFinite(animation.start)) return;
+      if (animation) finishInk(entry.target, animation);
+      prepareInk(entry.target);
+    });
+    entries.filter((entry) => entry.isIntersecting)
+      .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+      .forEach((entry, index) => {
+        const animation = inkAnimations.get(entry.target);
+        if (animation) animation.start = performance.now() + Math.min(index, 3) * 35;
+        if (!inkFrame) inkFrame = requestAnimationFrame(renderInk);
+      });
+  }, { threshold: 0, rootMargin: "0px 0px -3% 0px" });
+  revealTargets.forEach((element) => {
+      // Prepare before entering the viewport to avoid sharp text suddenly
+      // turning into a blob when the observer fires.
+      prepareInk(element);
+      textObserver.observe(element);
+  });
+}
+
+function startTextReveals() {
+  const ready = document.fonts ? document.fonts.ready : Promise.resolve();
+  ready.then(setupTextReveals);
+}
+startTextReveals();
+reducedMotion.addEventListener("change", setupTextReveals);
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) setupTextReveals();
+});
+
+// The title is set in the UN-BREAK variable font: each slider drives one
+// of its custom axes (SCRL, FRAG, KERN, ELIM). The settings go on the stage
+// so both the title and the «404 FOUND» caption inherit them.
+const logoStage = document.querySelector(".logo-stage");
+const axisInputs = [...document.querySelectorAll(".type-control input")];
+function updateTypeAxes() {
+  logoStage.style.fontVariationSettings = axisInputs
+    .map((input) => `"${input.dataset.axis}" ${input.value}`).join(", ");
+  axisInputs.forEach((input) => {
+    input.nextElementSibling.value = input.value;
+    input.style.setProperty("--fill", input.value + "%");
+  });
+}
+axisInputs.forEach((input) => input.addEventListener("input", updateTypeAxes));
+updateTypeAxes();
+
+let metaFrame = 0;
+function updateTopMeta() {
+  metaFrame = 0;
+  topMeta.classList.toggle("fixed-meta--hidden", window.scrollY > 20);
+}
+window.addEventListener("scroll", () => {
+  if (!metaFrame) metaFrame = requestAnimationFrame(updateTopMeta);
+}, { passive: true });
+updateTopMeta();
+
+nextButton.addEventListener("click", () => {
+  const currentPanel = panels.findIndex(
+    (panel) => panel.getBoundingClientRect().bottom > window.innerHeight * 0.5,
+  );
+  const nextPanel = panels[currentPanel + 1];
+  const behavior = reducedMotion.matches ? "auto" : "smooth";
+  if (nextPanel) {
+    nextPanel.scrollIntoView({ behavior, block: "start" });
+  } else {
+    window.scrollTo({ top: 0, behavior });
+  }
+});
+
+const signupDialog = document.querySelector(".signup-dialog");
+const signupTrigger = document.querySelector(".signup-trigger");
+// Step 1 explains how to install the extension; step 2 lists the apps.
+const signupSteps = [...signupDialog.querySelectorAll(".signup-step")];
+const signupStepLabel = signupDialog.querySelector(".signup-step-label");
+function showSignupStep(name) {
+  signupSteps.forEach((step) => { step.hidden = step.dataset.step !== name; });
+  const isApps = name === "apps";
+  signupStepLabel.textContent = isApps ? "PASO 2 / 2 — ELIGE UNA APP" : "PASO 1 / 2 — INSTALACIÓN";
+  signupDialog.setAttribute("aria-labelledby", isApps ? "signup-apps-title" : "signup-title");
+}
+signupTrigger.addEventListener("click", () => {
+  showSignupStep("install");
+  signupDialog.showModal();
+});
+signupDialog.querySelector(".signup-next").addEventListener("click", () => {
+  showSignupStep("apps");
+  document.getElementById("signup-apps-title").focus();
+});
+signupDialog.querySelector(".signup-prev").addEventListener("click", () => {
+  showSignupStep("install");
+  signupDialog.querySelector(".signup-next").focus();
+});
+signupDialog.querySelector(".signup-close")
+  .addEventListener("click", () => signupDialog.close());
+// Clicking the backdrop (outside the inner panel) closes the dialog too.
+signupDialog.addEventListener("click", (event) => {
+  if (event.target === signupDialog) signupDialog.close();
+});
+
+// Prototype screen: slides in over the content side.
+const prototypeView = document.querySelector(".prototype-view");
+const prototypeTrigger = document.querySelector(".prototype-trigger");
+const prototypeBack = prototypeView.querySelector(".prototype-back");
+const story = document.querySelector(".story");
+function setPrototypeOpen(open) {
+  document.body.classList.toggle("is-prototype-open", open);
+  prototypeTrigger.setAttribute("aria-expanded", String(open));
+  prototypeView.setAttribute("aria-hidden", String(!open));
+  prototypeView.inert = !open;
+  story.inert = open;
+  nextButton.inert = open;
+  if (open) {
+    prototypeView.scrollTop = 0;
+    prototypeView.querySelectorAll(".prototype-panel:not([hidden]) video")
+      .forEach((video) => video.play().catch(() => {}));
+    prototypeBack.focus({ preventScroll: true });
+  } else {
+    prototypeTrigger.focus({ preventScroll: true });
+  }
+}
+prototypeTrigger.addEventListener("click", () => {
+  setPrototypeOpen(!document.body.classList.contains("is-prototype-open"));
+});
+prototypeBack.addEventListener("click", () => setPrototypeOpen(false));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && document.body.classList.contains("is-prototype-open")
+    && !signupDialog.open) setPrototypeOpen(false);
+});
+
+// PHONE / DESKTOP tabs inside the prototype screen.
+const prototypeTabs = [...prototypeView.querySelectorAll(".prototype-tab")];
+// Switching device blurs the current mockup out, then blurs the next one in.
+let tabSwitch = 0;
+function showPrototypePanel(tab) {
+  prototypeTabs.forEach((other) => {
+    const selected = other === tab;
+    const panel = document.getElementById(other.getAttribute("aria-controls"));
+    panel.classList.remove("is-leaving");
+    panel.hidden = !selected;
+    panel.querySelectorAll("video").forEach((video) => {
+      if (selected) video.play().catch(() => {});
+      else video.pause();
+    });
+  });
+}
+function selectPrototypeTab(tab) {
+  if (tab.getAttribute("aria-selected") === "true") return;
+  prototypeTabs.forEach((other) => {
+    const selected = other === tab;
+    other.setAttribute("aria-selected", String(selected));
+    other.tabIndex = selected ? 0 : -1;
+  });
+  const current = prototypeView.querySelector(".prototype-panel:not([hidden])");
+  const id = ++tabSwitch;
+  if (!current || reducedMotion.matches) {
+    showPrototypePanel(tab);
+    return;
+  }
+  current.classList.add("is-leaving");
+  setTimeout(() => {
+    if (id === tabSwitch) showPrototypePanel(tab);
+  }, 250);
+}
+prototypeTabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => selectPrototypeTab(tab));
+  tab.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    const step = event.key === "ArrowRight" ? 1 : -1;
+    const next = prototypeTabs[(index + step + prototypeTabs.length) % prototypeTabs.length];
+    selectPrototypeTab(next);
+    next.focus();
+  });
+});
+
+// «Pruébala» panel: its own sliders drive the editable sample.
+const tryText = document.querySelector(".try-text");
+const tryInputs = [...document.querySelectorAll(".try-control input")];
+function updateTryAxes() {
+  tryText.style.fontVariationSettings = tryInputs
+    .map((input) => `"${input.dataset.axis}" ${input.value}`).join(", ");
+  tryInputs.forEach((input) => { input.previousElementSibling.value = input.value; });
+}
+tryInputs.forEach((input) => input.addEventListener("input", updateTryAxes));
+document.querySelector(".try-reset").addEventListener("click", () => {
+  tryInputs.forEach((input) => { input.value = 0; });
+  updateTryAxes();
+});
+updateTryAxes();

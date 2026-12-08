@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="UN-BREAK es una tipografía variable y una extensión experimental de Chrome que se rompe según cómo navegas en redes sociales."
+    >
+    <title>UN-BREAK® — Interrumpir el scroll</title>
+    <script>
+      try {
+        if (localStorage.getItem("unbreak-theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch { /* The theme toggle also works without browser storage. */ }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="home" id="inicio">
+      <header class="fixed-meta">
+        <a href="#inicio">TIPOGRAFÍA EXPERIMENTAL</a>
+      </header>
+      <div class="header-actions">
+        <button class="prototype-trigger" type="button" aria-expanded="false" aria-controls="prototype-view">PROTOTIPO<span class="prototype-trigger__long"> DE VISUALIZACIÓN</span></button>
+        <button class="signup-trigger" type="button" aria-haspopup="dialog" aria-controls="signup-dialog">EMPIEZA AQUÍ</button>
+        <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Modo oscuro"><span class="theme-toggle__thumb" aria-hidden="true"></span></button>
+      </div>
+
+      <section class="prototype-view" id="prototype-view" aria-label="Prototipo de visualización" aria-hidden="true" inert>
+        <div class="prototype-view__top">
+          <div class="prototype-tabs" role="tablist" aria-label="Dispositivo">
+            <button class="prototype-tab" type="button" role="tab" id="tab-phone" aria-selected="true" aria-controls="panel-phone">PHONE</button>
+            <button class="prototype-tab" type="button" role="tab" id="tab-desktop" aria-selected="false" aria-controls="panel-desktop" tabindex="-1">DESKTOP</button>
+          </div>
+          <button class="prototype-back" type="button">← VOLVER</button>
+        </div>
+        <div class="demo-phone-stage prototype-panel" id="panel-phone" role="tabpanel" aria-labelledby="tab-phone">
+          <div class="demo-phone">
+            <div class="demo-phone__screen">
+              <!-- Cuando tengas el vídeo del móvil, sustituye el párrafo por:
+              <video autoplay muted loop playsinline aria-label="Demostración de UN-BREAK en el móvil">
+                <source src="assets/video-phone.mp4" type="video/mp4">
+              </video> -->
+              <p class="demo-placeholder">VÍDEO EN PREPARACIÓN</p>
+            </div>
+            <span class="demo-phone__island" aria-hidden="true"></span>
+            <span class="demo-phone__home" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="demo-desktop-stage prototype-panel" id="panel-desktop" role="tabpanel" aria-labelledby="tab-desktop" hidden>
+          <div class="demo-laptop">
+            <div class="demo-laptop__lid">
+              <span class="demo-laptop__camera" aria-hidden="true"></span>
+              <div class="demo-laptop__screen">
+                <!-- Cuando tengas el vídeo de escritorio, sustituye el párrafo por:
+                <video autoplay muted loop playsinline aria-label="Demostración de UN-BREAK en escritorio">
+                  <source src="assets/video-desktop.mp4" type="video/mp4">
+                </video> -->
+                <p class="demo-placeholder">VÍDEO EN PREPARACIÓN</p>
+              </div>
+            </div>
+            <div class="demo-laptop__base" aria-hidden="true"><span></span></div>
+          </div>
+        </div>
+      </section>
+
+      <dialog class="signup-dialog" id="signup-dialog" aria-labelledby="signup-title">
+        <div class="signup-dialog__inner">
+          <div class="signup-dialog__top">
+            <span class="index signup-step-label">PASO 1 / 2 — INSTALACIÓN</span>
+            <button class="signup-close" type="button" aria-label="Cerrar">✕</button>
+          </div>
+          <div class="signup-step" data-step="install">
+            <h2 class="signup-title" id="signup-title">INSTALA<br>LA EXTENSIÓN.</h2>
+            <p class="signup-intro">Antes de registrarte, descarga <span class="keyword" style="--keyword-color: #D4F52E">UN-BREAK</span> y actívala en Google Chrome.</p>
+            <ol class="signup-steps">
+              <li>Descarga la extensión en el botón de abajo.</li>
+              <li>Descomprime el archivo Extension.zip que se descargará.</li>
+              <li>Abre chrome://extensions, activa el «Modo de desarrollador» y pulsa «Cargar descomprimida». Selecciona la carpeta que contiene el archivo manifest.json.</li>
+              <li>Comprueba que está habilitada. Después, elige una app, crea tu cuenta y navega con <span class="nowrap">UN-BREAK</span> activada.</li>
+            </ol>
+            <div class="signup-actions">
+              <a class="install-button" href="https://github.com/norasalcedoh-cyber/Extension.un-break/releases/download/v0.2.0/Extension.zip">DESCARGAR EXTENSIÓN ↓</a>
+              <button class="signup-next" type="button">ELEGIR APP →</button>
+            </div>
+          </div>
+          <div class="signup-step" data-step="apps" hidden>
+            <h2 class="signup-title" id="signup-apps-title" tabindex="-1">REGÍSTRATE<br>EN UNA APP.</h2>
+            <p class="signup-intro">Elige una red social, crea tu cuenta y navega con <span class="keyword" style="--keyword-color: #D4F52E">UN-BREAK</span> activada para ver cómo responde la interfaz a tu forma de hacer scroll.</p>
+            <ul class="signup-options">
+              <li><a class="signup-option" href="https://www.tiktok.com/signup" target="_blank" rel="noopener noreferrer" style="--option-color: #25F4EE"><span class="signup-option__number">01</span><span class="signup-option__name">TIKTOK</span><span class="signup-option__arrow" aria-hidden="true">↗</span></a></li>
+              <li><a class="signup-option" href="https://www.facebook.com/r.php" target="_blank" rel="noopener noreferrer" style="--option-color: #1877F2; --option-text: #FFFFFF"><span class="signup-option__number">02</span><span class="signup-option__name">FACEBOOK</span><span class="signup-option__arrow" aria-hidden="true">↗</span></a></li>
+              <li><a class="signup-option" href="https://x.com/i/flow/signup" target="_blank" rel="noopener noreferrer" style="--option-color: #000000; --option-text: #FFFFFF"><span class="signup-option__number">03</span><span class="signup-option__name">X</span><span class="signup-option__arrow" aria-hidden="true">↗</span></a></li>
+              <li><a class="signup-option" href="https://www.instagram.com/accounts/emailsignup/" target="_blank" rel="noopener noreferrer" style="--option-color: #833AB4; --option-text: #FFFFFF"><span class="signup-option__number">04</span><span class="signup-option__name">INSTAGRAM</span><span class="signup-option__arrow" aria-hidden="true">↗</span></a></li>
+            </ul>
+            <p class="signup-note">El registro se hace en la web oficial de cada app, que se abrirá en otra pestaña. UN-BREAK no te pide ni guarda tus datos.</p>
+            <button class="signup-prev" type="button">← VER INSTRUCCIONES</button>
+          </div>
+        </div>
+      </dialog>
+
+      <div class="story">
+        <section class="panel intro page-right" aria-labelledby="intro-title">
+          <div class="index">01 — INTRODUCCIÓN</div>
+          <div class="panel-bottom intro-copy">
+            <a class="install-button" href="https://github.com/norasalcedoh-cyber/Extension.un-break/releases/download/v0.2.0/Extension.zip" aria-describedby="download-help">DESCARGAR EXTENSIÓN ↓</a>
+            <h2 class="section-title" id="intro-title">EXTENSIÓN PARA REGULAR<br>TU CONSUMO EN RRSS</h2>
+              <p>UN-BREAK es una <span class="keyword" style="--keyword-color: #D4F52E">tipografía variable y reactiva</span> que funciona como extensión de navegador sobre Instagram, Facebook, X y TikTok, plataformas elegidas por concentrar gran parte del consumo digital basado en la distracción, el scroll continuo y la exposición constante a contenidos.</p>
+              <p>A partir del comportamiento del usuario, la tipografía modifica progresivamente su forma y legibilidad para hacer visible la sobreinformación e <span class="keyword" style="--keyword-color: #D4F52E">interrumpir la navegación automática</span>.</p>
+          </div>
+        </section>
+
+        <section class="panel problem page-left" aria-labelledby="problem-title">
+          <div class="index">02 — PROBLEMÁTICA</div>
+          <h2 class="section-title" id="problem-title">¿CUÁNTO TIEMPO LLEVAS<br>LEYENDO SIN LEER?</h2>
+          <div class="problem-grid">
+          <div class="section-copy">
+            <p>Entras para ver una publicación. Deslizas. Aparece otra. Y otra.</p>
+            <p>Lo que parecía un momento se convierte en una <span class="keyword" style="--keyword-color: #D4F52E">navegación continua</span>, casi automática.</p>
+            <p>El siguiente contenido siempre está esperando, y la letra siempre está ahí para que lo leas sin esfuerzo.</p>
+            <p>¿En qué momento dejamos de <span class="keyword" style="--keyword-color: #D4F52E">elegir seguir</span>?</p>
+          </div>
+          </div>
+        </section>
+
+        <section class="panel context page-right" aria-labelledby="context-title">
+          <div class="index">03 — CONTEXTO</div>
+          <h2 class="section-title" id="context-title">CONTEXTO</h2>
+          <div class="context-copy">
+            <p>Cuando la información es abundante, lo que escasea es la atención. Las plataformas compiten por nuestro tiempo y diseñan sus interfaces para que no haya puntos de cierre.</p>
+            <p>Los hábitos se forman repitiendo lo mismo en el mismo contexto, hasta que dejan de parecer una decisión.</p>
+            <p>El usuario puede sentirse saturado y, aun así, seguir consumiendo.</p>
+            <p>Las investigaciones apuntan a una salida desde el diseño: introducir <span class="keyword" style="--keyword-color: #D4F52E">fricción</span> frente al scroll infinito.</p>
+            <p>UN-BREAK propone esa fricción desde el lugar más invisible de la interfaz: <span class="keyword" style="--keyword-color: #D4F52E">la tipografía</span>.</p>
+          </div>
+        </section>
+
+        <section class="panel proposal page-left" aria-labelledby="concept-title">
+          <div class="index">04 — CONCEPTO</div>
+          <div class="proposal-copy">
+            <h2 class="section-title" id="concept-title">LA LETRA YA NO<br>ES TRANSPARENTE.</h2>
+            <div class="section-copy">
+              <p>La buena tipografía, decía Beatrice Warde, es como una copa de cristal: no se ve, solo deja ver el contenido.</p>
+              <p>UN-BREAK hace lo contrario.</p>
+              <p>No te dice cuándo salir. No bloquea publicaciones. No te manda avisos.</p>
+              <p>Modifica la letra con la que lees. El texto se comprime, se estira, se rompe y desaparece.</p>
+              <p><span class="keyword" style="--keyword-color: #D4F52E">404 found</span>: el error no es un fallo del sistema. Es algo que encuentras tú, provocado por tu forma de navegar.</p>
+              <p><strong>No se trata de impedir que sigas, sino de que te preguntes por qué sigues.</strong></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel typeface page-right" aria-labelledby="font-title">
+          <div class="index">05 — LA FUENTE</div>
+          <h2 class="section-title" id="font-title">UNA FUENTE<br>QUE RESPONDE.</h2>
+          <div class="section-copy">
+            <p>UN-BREAK Sans es una <span class="keyword" style="--keyword-color: #D4F52E">fuente variable</span> construida a partir de Archivo Regular, una sans serif neutra y legible, para que el contraste con sus estados rotos sea máximo.</p>
+            <p>Cada glifo está dividido en <span class="keyword" style="--keyword-color: #D4F52E">tres secciones horizontales</span>. En reposo están alineadas y la letra parece normal. Cuando se activan los ejes, cada fragmento se mueve por su cuenta.</p>
+          </div>
+          <dl class="font-stats">
+            <div><dt>glifos</dt><dd>834</dd></div>
+            <div><dt>ejes de variación (0–100)</dt><dd>4</dd></div>
+            <div><dt>másteres</dt><dd>16</dd></div>
+            <div><dt>instancias predefinidas</dt><dd>11</dd></div>
+            <div><dt>contraformas que se cierran</dt><dd>223</dd></div>
+          </dl>
+          <p class="font-format">Formato: TrueType variable (.ttf). Diseñada en FontLab 8, con scripts de Python.</p>
+          <figure class="specimen">
+            <figcaption>EJES A 0</figcaption>
+            <p class="specimen__type" aria-hidden="true">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ<br>abcdefghijklmnñopqrstuvwxyz</p>
+          </figure>
+          <figure class="specimen">
+            <figcaption>LOS 4 EJES AL 100 %</figcaption>
+            <p class="specimen__type specimen__type--broken" aria-hidden="true">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ<br>abcdefghijklmnñopqrstuvwxyz</p>
+          </figure>
+        </section>
+
+        <section class="panel reaction page-left" aria-labelledby="function-title">
+          <div class="index">06 — FUNCIONAMIENTO</div>
+          <h2 class="section-title" id="function-title">TU COMPORTAMIENTO<br>ROMPE LA LETRA.</h2>
+          <div class="section-copy function-copy">
+            <p>UN-BREAK funciona como una extensión de Google Chrome sobre las versiones web de <span class="keyword" style="--keyword-color: #D4F52E">Instagram, TikTok, X, Facebook y YouTube</span>.</p>
+            <p>Sustituye la tipografía de la plataforma por UN-BREAK Sans y mantiene los iconos.</p>
+            <p>Cada 100 milisegundos lee cómo navegas: <span class="keyword" style="--keyword-color: #D4F52E">cuánto tiempo llevas</span>, a qué <span class="keyword" style="--keyword-color: #D4F52E">velocidad</span> haces scroll, cuántos <span class="keyword" style="--keyword-color: #D4F52E">clics</span> haces y cuánto te quedas <span class="keyword" style="--keyword-color: #D4F52E">quieto</span>.</p>
+            <p>Esos datos mueven los ejes de la fuente. Los cambios son progresivos, sin saltos: casi no los notas al principio.</p>
+            <p>Si cambias de red social o recargas la página, la letra sigue igual de rota. El desgaste es común a todas las plataformas.</p>
+            <p>No estás viendo un fallo de la web. Estás viendo una respuesta a tu manera de navegar.</p>
+          </div>
+        </section>
+
+        <section class="panel interventions page-right" aria-labelledby="interventions-title">
+          <div class="index">07 — INTERVENCIONES</div>
+          <h2 class="section-title" id="interventions-title">CUATRO EJES<br>PARA INTERRUMPIR.</h2>
+          <div class="experiments experiments--text">
+            <article class="experiment">
+              <span class="experiment-number">01</span>
+              <h3>KERN · COMPRIMIR</h3>
+              <p class="experiment-tagline"><strong>¿CÓMO FUNCIONA LA INTERRUPCIÓN?</strong></p>
+              <p>Responde al <span class="keyword" style="--keyword-color: #D4F52E">tiempo de uso</span>. Cuanto más tiempo pasas en la plataforma, más se comprime el texto. Empieza después de un tiempo de espera y avanza con una curva suave, casi imperceptible al principio.</p>
+              <p class="experiment-tagline"><strong>¿CÓMO SE EJECUTA VISUALMENTE?</strong></p>
+              <p>El espacio entre letras se reduce hasta que se superponen, y las contraformas se cierran (la «o», la «p», la «q» se rellenan). El texto se vuelve una mancha densa: la acumulación de información sin espacio para procesarla.</p>
+            </article>
+            <article class="experiment">
+              <span class="experiment-number">02</span>
+              <h3>SCRL · ESTIRAR</h3>
+              <p class="experiment-tagline"><strong>¿CÓMO FUNCIONA LA INTERRUPCIÓN?</strong></p>
+              <p>Responde a la <span class="keyword" style="--keyword-color: #D4F52E">velocidad de scroll</span>. No castiga cualquier desplazamiento: solo se activa cuando en un mismo gesto pasas <strong>más de tres publicaciones</strong>. Cuanto más rápido, más intensa. Al parar, la letra recupera su forma poco a poco.</p>
+              <p class="experiment-tagline"><strong>¿CÓMO SE EJECUTA VISUALMENTE?</strong></p>
+              <p>Los glifos se expanden en horizontal y se comprimen en vertical, como una imagen que se estira por exceso de velocidad.</p>
+            </article>
+            <article class="experiment">
+              <span class="experiment-number">03</span>
+              <h3>FRAG · FRAGMENTAR</h3>
+              <p class="experiment-tagline"><strong>¿CÓMO FUNCIONA LA INTERRUPCIÓN?</strong></p>
+              <p>Responde a las <span class="keyword" style="--keyword-color: #D4F52E">interacciones</span>: cada clic en un «me gusta», un perfil, una publicación o un enlace suma fragmentación.</p>
+              <p class="experiment-tagline"><strong>¿CÓMO SE EJECUTA VISUALMENTE?</strong></p>
+              <p>Las tres secciones de cada letra se desplazan lateralmente por separado. El trazo pierde continuidad y tienes que reconstruir la letra con la vista, igual que saltas de un estímulo a otro.</p>
+            </article>
+            <article class="experiment">
+              <span class="experiment-number">04</span>
+              <h3>ELIM · BORRAR</h3>
+              <p class="experiment-tagline"><strong>¿CÓMO FUNCIONA LA INTERRUPCIÓN?</strong></p>
+              <p>Responde a la <span class="keyword" style="--keyword-color: #D4F52E">permanencia</span>. Si te quedas quieto sobre una publicación, su texto empieza a desaparecer. Solo afecta a esa publicación y vuelve cuando sale de la pantalla.</p>
+              <p class="experiment-tagline"><strong>¿CÓMO SE EJECUTA VISUALMENTE?</strong></p>
+              <p>Partes de cada carácter desaparecen. Es el eje que lleva la letra a su estado más ilegible.</p>
+            </article>
+            <article class="experiment">
+              <h3>COMBINADOS</h3>
+              <p>Los cuatro ejes funcionan a la vez. La letra no tiene un único estado roto, sino tantas combinaciones como formas de navegar.</p>
+              <p class="specimen__type specimen__type--broken specimen__type--word" aria-hidden="true">UN-BREAK</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel try page-left" aria-labelledby="try-title">
+          <div class="index">08 — PRUÉBALA</div>
+          <h2 class="section-title" id="try-title">MUEVE LOS EJES.</h2>
+          <p class="try-copy">Escribe algo y rompe la letra tú misma.</p>
+          <textarea class="try-text" rows="3" aria-label="Texto de prueba en UN-BREAK Sans" spellcheck="false">¿Cuánto tiempo llevas aquí?</textarea>
+          <div class="try-controls">
+            <label class="try-control"><span>KERN</span><output>0</output><input type="range" min="0" max="100" value="0" data-axis="KERN"></label>
+            <label class="try-control"><span>SCRL</span><output>0</output><input type="range" min="0" max="100" value="0" data-axis="SCRL"></label>
+            <label class="try-control"><span>FRAG</span><output>0</output><input type="range" min="0" max="100" value="0" data-axis="FRAG"></label>
+            <label class="try-control"><span>ELIM</span><output>0</output><input type="range" min="0" max="100" value="0" data-axis="ELIM"></label>
+          </div>
+          <button class="install-button try-reset" type="button">RESTABLECER</button>
+        </section>
+
+        <section class="panel recovery page-right" aria-labelledby="recovery-title">
+          <div class="index">09 — RECUPERACIÓN</div>
+          <h2 class="section-title" id="recovery-title">ROMPERLA ES RÁPIDO.<br>REPARARLA, NO.</h2>
+          <div class="section-copy">
+            <p>Bajar el ritmo no basta. Para que la letra vuelva, tienes que <span class="keyword" style="--keyword-color: #D4F52E">salir de las redes</span>: cerrar la pestaña o el navegador, o cambiar a otra web.</p>
+            <p>Las ausencias de menos de 3 segundos no cuentan.</p>
+            <p>La pausa que necesitas depende de dos cosas: el eje que más se ha roto y el tiempo que llevas navegando con la letra alterada. Como máximo, <strong>10 minutos</strong> de pausa, tras <strong>20 minutos</strong> con la letra al máximo.</p>
+            <p>La letra se repara por partes:</p>
+          </div>
+          <ol class="recovery-phases">
+            <li style="--from: 0%; --to: 40%"><strong>PRIMERO</strong><span>SCRL · proporción</span><span>0–40 % de la pausa</span></li>
+            <li style="--from: 20%; --to: 75%"><strong>DESPUÉS</strong><span>FRAG · fragmentos</span><span>20–75 % de la pausa</span></li>
+            <li style="--from: 40%; --to: 100%"><strong>LUEGO</strong><span>KERN · espacio</span><span>40–100 % de la pausa</span></li>
+            <li style="--from: 60%; --to: 100%"><strong>AL FINAL</strong><span>ELIM · lo borrado</span><span>60–100 % de la pausa</span></li>
+          </ol>
+          <div class="section-copy">
+            <p>Si vuelves antes de tiempo, la encontrarás <span class="keyword" style="--keyword-color: #D4F52E">solo reparada en parte</span>. Así se ve que el descanso no ha sido suficiente.</p>
+          </div>
+        </section>
+
+        <section class="panel intention page-left" aria-labelledby="intention-title">
+          <div class="index">10 — INTENCIÓN</div>
+          <h2 class="section-title" id="intention-title">NO ES UN ERROR.<br>ES UNA INTERRUPCIÓN.</h2>
+          <div class="closing-copy intention-copy">
+            <p>Estamos acostumbrados a leer sin resistencia.</p>
+            <p>UN-BREAK usa la <span class="keyword" style="--keyword-color: #D4F52E">ilegibilidad</span> como recurso. No es nuevo: Zuzana Licko defendía que leemos mejor lo que más leemos, David Carson demostró que un texto difícil puede comunicar más, y Beowolf convirtió la fuente en un sistema que cambia.</p>
+            <p>UN-BREAK lleva esa idea a la pantalla diaria.</p>
+            <p>Cada letra rota es una pequeña ruptura en una experiencia diseñada para continuar.</p>
+            <p>El objetivo no es castigarte, sino abrir un <span class="keyword" style="--keyword-color: #D4F52E">espacio de reflexión</span> dentro de la propia navegación.</p>
+            <p class="intention-emphasis">A veces, para recuperar la atención, primero hay que perder la legibilidad.</p>
+          </div>
+        </section>
+
+        <section class="panel parameters page-left" aria-labelledby="parameters-title">
+          <div class="index">11 — PARÁMETROS REALES</div>
+          <h2 class="section-title" id="parameters-title">VALORES REALES</h2>
+          <p class="parameters-intro">Valores del modo de pruebas, acortados para poder demostrar el sistema en pocos minutos. Son provisionales: no son límites científicos y deben validarse con pruebas con usuarios.</p>
+          <div class="parameter-table-wrap" role="region" aria-label="Tabla de parámetros experimentales" tabindex="0">
+            <table class="parameter-table parameter-table--five">
+              <thead>
+                <tr>
+                  <th scope="col">Comportamiento</th>
+                  <th scope="col">Eje</th>
+                  <th scope="col">Ámbito</th>
+                  <th scope="col">Activación</th>
+                  <th scope="col">Base y validación</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Tiempo de uso</th>
+                  <td data-label="Eje">KERN</td>
+                  <td data-label="Ámbito">Toda la página</td>
+                  <td data-label="Activación">Empieza a los 10 s y llega al 100 % en 300 s, con curva suave</td>
+                  <td data-label="Base y validación">Valor de prueba; debe calibrarse con datos reales de uso.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Velocidad de scroll</th>
+                  <td data-label="Eje">SCRL</td>
+                  <td data-label="Ámbito">Toda la página</td>
+                  <td data-label="Activación">Solo si se pasan más de 3 publicaciones en un gesto; 100 % a 1.200 px/s</td>
+                  <td data-label="Base y validación">El umbral evita castigar la lectura tranquila; se ajustó en las pruebas.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Interacciones (clics)</th>
+                  <td data-label="Eje">FRAG</td>
+                  <td data-label="Ámbito">Toda la página</td>
+                  <td data-label="Activación">100 % a los 5 clics</td>
+                  <td data-label="Base y validación">Valor experimental para la demostración.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Permanencia</th>
+                  <td data-label="Eje">ELIM</td>
+                  <td data-label="Ámbito">Solo la publicación visible</td>
+                  <td data-label="Activación">Empieza a los 2 s sin moverse; 100 % a los 6 s</td>
+                  <td data-label="Base y validación">Un clic no reinicia el borrado una vez iniciado.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Pausa fuera de las redes</th>
+                  <td data-label="Eje">Todos</td>
+                  <td data-label="Ámbito">Todas las plataformas</td>
+                  <td data-label="Activación">Máximo 10 min tras 20 min al máximo (1 min en modo demostración); menos de 3 s no cuenta</td>
+                  <td data-label="Base y validación">Cifras provisionales: deben ajustarse con pruebas con usuarios.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel process page-right" aria-labelledby="process-title">
+          <div class="index">12 — PROCESO</div>
+          <h2 class="section-title" id="process-title">CÓMO SE ROMPIÓ.</h2>
+          <ul class="process-list">
+            <li><strong>Bocetos</strong> de los cuatro parámetros en Illustrator.</li>
+            <li><strong>División de los glifos</strong> en tres secciones, primero a mano y luego con scripts de Python para los 834 glifos.</li>
+            <li><strong>Los ejes por separado se anulaban al combinarlos</strong>: hubo que ampliar a 16 másteres para cubrir todas las combinaciones.</li>
+            <li><strong>ELIM no podía borrar trazos</strong>, porque rompía la interpolación. Se buscó otra forma de conseguir el mismo efecto.</li>
+            <li><strong>Las contraformas de la p y la q</strong> dejaban huecos blancos. Hicieron falta varias versiones, del 18 al 25 de noviembre, hasta que se cerraron por completo.</li>
+            <li><strong>El scroll reaccionaba a cualquier movimiento</strong>: se añadió la condición de más de 3 publicaciones por gesto.</li>
+          </ul>
+        </section>
+
+        <section class="panel closing page-left" aria-labelledby="closing-title">
+          <div class="index">13 — CIERRE E INSTALACIÓN</div>
+          <h2 class="section-title" id="closing-title">ROMPE EL SCROLL.</h2>
+          <p class="closing-copy"><em>La próxima vez que abras una red social, fíjate en cómo lees.</em></p>
+          <div class="closing-details">
+            <p>UN-BREAK convierte la letra de cada día en una forma de cuestionar tus <span class="keyword" style="--keyword-color: #D4F52E">hábitos</span>.</p>
+            <p>No decide cuándo debes parar.</p>
+            <p>Te invita a darte cuenta de que <span class="keyword" style="--keyword-color: #D4F52E">puedes hacerlo</span>.</p>
+            <a class="install-button" href="https://github.com/norasalcedoh-cyber/Extension.un-break/releases/download/v0.2.0/Extension.zip">DESCARGAR EXTENSIÓN ↗</a>
+            <div class="demo-instructions" id="download-help">
+              <h3>CÓMO DESCARGAR E INSTALAR</h3>
+              <ol>
+                <li>Abre esta página en Google Chrome y pulsa «DESCARGAR EXTENSIÓN».</li>
+                <li>Descomprime el archivo .zip.</li>
+                <li>Abre chrome://extensions, activa el «Modo de desarrollador» y pulsa «Cargar descomprimida». Selecciona la carpeta que contiene manifest.json.</li>
+                <li>Comprueba que está habilitada y abre Instagram, TikTok, X, Facebook o YouTube en el ordenador.</li>
+                <li>Desde el icono de la extensión puedes activar el <strong>modo demostración</strong>, con tiempos más cortos, y el <strong>panel de diagnóstico</strong>, que muestra en directo el valor de cada eje y qué lo provoca.</li>
+              </ol>
+              <p>Funciona solo en ordenador (Chrome). No pide credenciales ni datos personales, y todo se guarda en tu navegador.</p>
+            </div>
+          </div>
+          <footer class="project-footer"><p class="install-note"><strong>404 FOUND — RECUPERA TU ATENCIÓN.</strong></p>
+            <p class="install-note">Tipografía variable y extensión experimental para Google Chrome · Instagram, TikTok, X, Facebook y YouTube</p>
+            <p class="install-note"><em>Descarga el ZIP e instala la extensión descomprimida en Google Chrome.</em></p>
+            <p class="install-note">Diseñada por Nora Salcedo · ESD Madrid · Tipografía Experimental · 2026</p>
+          </footer>
+          <a class="end-mark" href="#inicio">VOLVER ARRIBA ↑</a>
+        </section>
+      </div>
+
+      <aside class="identity" aria-label="UN-BREAK: composición tipográfica que evoluciona con el scroll">
+        <div class="identity__meta">
+          <span>UN-BREAK®</span>
+          <span>EXTENSIÓN DE GOOGLE</span>
+        </div>
+        <div class="logo-stage">
+          <h1 class="logo-type" aria-label="UN-BREAK"><span aria-hidden="true">UN-<br>BREAK</span></h1>
+          <span class="logo-caption" aria-hidden="true">404 FOUND</span>
+        </div>
+        <div class="identity__meta identity__meta--bottom" aria-hidden="true">
+          <span>NORA SALCEDO</span>
+          <span>TIPOGRAFÍA EXPERIMENTAL / 2026</span>
+        </div>
+        <fieldset class="type-controls">
+          <legend>PARÁMETROS DE LA TIPOGRAFÍA</legend>
+          <label class="type-control"><span>SCROLL</span><input type="range" min="0" max="100" value="0" data-axis="SCRL"><output>0</output></label>
+          <label class="type-control"><span>FRAGMENTAR</span><input type="range" min="0" max="100" value="0" data-axis="FRAG"><output>0</output></label>
+          <label class="type-control"><span>COMPRIMIR</span><input type="range" min="0" max="100" value="0" data-axis="KERN"><output>0</output></label>
+          <label class="type-control"><span>ELIMINAR</span><input type="range" min="0" max="100" value="0" data-axis="ELIM"><output>0</output></label>
+        </fieldset>
+      </aside>
+
+      <button class="axis-symbol" type="button" aria-label="Avanzar a la siguiente sección">
+        <span></span><span></span><span></span>
+      </button>
+    </main>
+  </body>
+</html>
