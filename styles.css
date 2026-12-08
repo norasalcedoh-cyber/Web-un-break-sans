@@ -1385,7 +1385,8 @@ body * {
   letter-spacing: 0.06em !important;
 }
 
-.story .keyword {
+.story .keyword,
+.signup-dialog .keyword {
   text-decoration-line: underline;
   text-decoration-color: var(--keyword-color);
   text-decoration-thickness: 0.18em;
@@ -2371,4 +2372,220 @@ body.is-prototype-open {
   .parameter-table--five td:nth-child(2) {
     overflow-wrap: normal;
   }
+}
+
+/* Huecos de imagen y vídeo: gris con el nombre del archivo mientras no exista */
+.media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #ACACAC;
+  color: #1C1C1C;
+}
+.media img, .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.media [hidden] { display: none; }
+.media__nombre { padding: 0.5rem; font: 600 0.7rem/1.4 var(--font-secondary); text-align: center; overflow-wrap: anywhere; }
+.media--pantalla { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
+.media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 0 0 1.5rem; }
+
+/* El móvil o el portátil conservan su altura */
+.prototype-view .prototype-panel { flex: 0 0 auto; min-height: auto; margin-bottom: 1.5rem; }
+
+.cierre-ejes { margin-top: 1.5rem !important; }
+.demo-instructions h3 + p { margin-bottom: 1.2rem; }
+
+/* Proceso: las capturas pasan en una fila horizontal continua. */
+.cinta {
+  flex-shrink: 0;
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 1.5rem;
+  overflow: hidden;
+}
+
+.cinta__pista {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: cinta-avanza 60s linear infinite;
+}
+
+/* El margen va en cada elemento para que el bucle encaje sin salto. */
+.cinta__pista li {
+  flex: 0 0 auto;
+  margin-right: 0.8rem;
+}
+
+.cinta img {
+  display: block;
+  width: auto;
+  height: clamp(9rem, 26vh, 15rem);
+  border: 1px solid var(--gray);
+  border-radius: 10px;
+}
+
+.cinta:hover .cinta__pista,
+.cinta:focus-within .cinta__pista,
+.cinta:focus-visible .cinta__pista {
+  animation-play-state: paused;
+}
+
+/* La pista contiene dos series iguales: al llegar a la mitad vuelve a empezar. */
+@keyframes cinta-avanza {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinta { overflow-x: auto; }
+  .cinta__pista { animation: none; }
+  .cinta__copia { display: none; }
+}
+
+/* Pestaña «Infografía de conciencia» del prototipo. */
+.prototype-view__top,
+.prototype-tabs {
+  flex-wrap: wrap;
+}
+
+.prototype-tabs {
+  row-gap: 0.5rem;
+}
+
+.prototype-tab {
+  word-spacing: 0.35em;
+  white-space: nowrap;
+}
+
+.infografia-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  width: min(100%, 40rem);
+  margin-inline: auto;
+}
+
+.infografia-stage[hidden] {
+  display: none;
+}
+
+
+/* Tarjeta de la extensión: tiempo de uso y tiempo de espera. */
+.infografia-stage p,
+.infografia-stage ol {
+  margin: 0;
+}
+
+.info-intro,
+.info-pasos {
+  font-family: var(--font-secondary);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.infografia-stage .info-intro,
+.infografia-stage .info-intro *,
+.infografia-stage .info-pasos,
+.infografia-stage .info-pasos *,
+.info-card__text,
+.info-card__note {
+  letter-spacing: normal !important;
+}
+
+.info-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.8rem;
+}
+
+.info-card {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1.2rem;
+  border: 1px solid var(--gray);
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 16px 40px rgb(var(--black-rgb) / 14%);
+}
+
+.info-card--pausa {
+  background: var(--black);
+  color: #D2D2D2;
+}
+
+.info-card__label,
+.info-card__note {
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+
+.info-card__title {
+  margin: 0.6rem 0 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.info-card__time {
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.info-card__text {
+  font-family: var(--font-secondary);
+  font-size: 0.8rem;
+}
+
+.info-card__bar {
+  height: 8px;
+  margin-top: 0.8rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--lime) var(--avance), var(--gray) var(--avance));
+}
+
+.info-pasos {
+  padding: 0 0 2rem;
+  list-style: none;
+  counter-reset: info-paso;
+}
+
+.info-pasos li {
+  position: relative;
+  padding: 0.7rem 0 0.7rem 2.2rem;
+  border-top: 1px solid var(--text);
+  counter-increment: info-paso;
+}
+
+.info-pasos li::before {
+  position: absolute;
+  left: 0;
+  content: "0" counter(info-paso);
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+/* Grano sutil sobre las superficies negras (la intensidad es el opacity del SVG). */
+:root {
+  --ruido: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.11'/%3E%3C/svg%3E");
+}
+
+/* Modo claro: el panel del título y la tarjeta de pausa son negros. */
+.identity,
+.info-card--pausa {
+  background-image: var(--ruido);
+}
+
+/* Modo oscuro: el negro pasa al lado del contenido. */
+:root[data-theme="dark"] .story .panel,
+:root[data-theme="dark"] .prototype-view,
+:root[data-theme="dark"] .signup-dialog {
+  background-image: var(--ruido);
 }

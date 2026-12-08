@@ -1,3 +1,19 @@
+/* IMÁGENES Y VÍDEO DISPONIBLES
+   Cuando copies un archivo en la carpeta img/, escribe aquí su nombre.
+   Ejemplo: const MEDIOS = ["prototipo-kern.jpg", "scroll-demo.mp4"];
+   Mientras no esté en la lista, se ve un hueco gris y no se pide nada (sin errores 404). */
+const MEDIOS = [];
+document.querySelectorAll("[data-src]").forEach((medio) => {
+  const nombre = medio.dataset.src.split("/").pop();
+  if (!MEDIOS.includes(nombre)) return;
+  const etiqueta = medio.nextElementSibling;
+  medio.addEventListener("error", () => { medio.hidden = true; etiqueta.hidden = false; });
+  medio.src = medio.dataset.src;
+  medio.hidden = false;
+  etiqueta.hidden = true;
+  if (medio.tagName === "VIDEO") { medio.controls = true; medio.play().catch(() => {}); }
+});
+
 const themeToggle = document.querySelector(".theme-toggle");
 function updateThemeButton() {
   const isDark = document.documentElement.dataset.theme === "dark";
