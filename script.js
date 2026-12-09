@@ -164,6 +164,108 @@ function updateTypeAxes() {
 axisInputs.forEach((input) => input.addEventListener("input", updateTypeAxes));
 updateTypeAxes();
 
+// El título se puede escribir y siempre se ajusta al espacio del lienzo.
+const logoBlock = document.querySelector(".logo-block");
+const logoText = document.querySelector(".logo-text");
+const LOGO_MAX_CHARS = 40;
+let logoFrame = 0;
+function fitLogo() {
+  logoFrame = 0;
+  const width = logoStage.clientWidth - parseFloat(getComputedStyle(logoStage).paddingRight);
+  const height = logoStage.clientHeight;
+  if (width < 20 || height < 20) return;
+  logoBlock.style.fontSize = "100px";
+  const box = logoBlock.getBoundingClientRect();
+  if (!box.width || !box.height) return;
+  const size = 100 * Math.min(width / box.width, height / box.height) * 0.99;
+  logoBlock.style.fontSize = `${Math.max(14, Math.min(1000, size))}px`;
+}
+function scheduleLogoFit() {
+  if (!logoFrame) logoFrame = requestAnimationFrame(() => { fitLogo(); placeLogoCaret(); });
+}
+
+// La barra de escribir es siempre la misma (grande, en lima y parpadeante): se coloca donde está el punto
+// de escritura, o al final del texto si todavía no se ha hecho clic.
+const logoCaret = document.querySelector(".logo-caret");
+const caretCanvas = document.createElement("canvas").getContext("2d");
+function lastTextNode(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let last = null;
+  while (walker.nextNode()) last = walker.currentNode;
+  return last;
+}
+function placeLogoCaret() {
+  const style = getComputedStyle(logoText);
+  const size = parseFloat(style.fontSize);
+  caretCanvas.font = `${size}px "UN-BREAK"`;
+  const metrics = caretCanvas.measureText("H");
+  const selection = getSelection();
+  const editing = document.activeElement === logoText && selection.rangeCount
+    && logoText.contains(selection.anchorNode);
+  if (editing && !selection.isCollapsed) {
+    logoCaret.hidden = true;
+    return;
+  }
+  // Posición del punto de escritura (o del final del texto).
+  let range = null;
+  if (editing) {
+    range = selection.getRangeAt(0).cloneRange();
+  } else {
+    const last = lastTextNode(logoText);
+    if (last) {
+      range = document.createRange();
+      range.setStart(last, last.length);
+      range.collapse(true);
+    }
+  }
+  let rect = range && range.getClientRects()[0];
+  let left;
+  let top;
+  if (rect && rect.height) {
+    const afterLetter = range.startContainer.nodeType === 3 && range.startOffset > 0;
+    left = rect.left + (afterLetter ? size * 0.12 : 0);
+    top = rect.top;
+  } else {
+    // Línea vacía: se toma el borde del texto y se corrige la altura de la línea.
+    const box = logoText.getBoundingClientRect();
+    const contentHeight = metrics.fontBoundingBoxAscent + metrics.fontBoundingBoxDescent;
+    const lineHeight = parseFloat(style.lineHeight) || size * 0.86;
+    left = box.left;
+    top = box.top - (contentHeight - lineHeight) / 2;
+  }
+  const block = logoBlock.getBoundingClientRect();
+  logoCaret.hidden = false;
+  logoCaret.style.height = `${metrics.actualBoundingBoxAscent}px`;
+  logoCaret.style.transform = `translate(${left - block.left}px, ${top + metrics.fontBoundingBoxAscent - metrics.actualBoundingBoxAscent - block.top}px)`;
+  // Mientras se mueve o se escribe, la barra se queda fija y vuelve a parpadear al parar.
+  logoCaret.style.animation = "none";
+  void logoCaret.offsetWidth;
+  logoCaret.style.animation = "";
+}
+document.addEventListener("selectionchange", placeLogoCaret);
+logoText.addEventListener("focus", placeLogoCaret);
+logoText.addEventListener("blur", placeLogoCaret);
+axisInputs.forEach((input) => input.addEventListener("input", () => setTimeout(placeLogoCaret, 160)));
+new ResizeObserver(scheduleLogoFit).observe(logoStage);
+document.fonts.ready.then(scheduleLogoFit);
+logoText.addEventListener("beforeinput", (event) => {
+  const adds = event.inputType === "insertText" || event.inputType === "insertParagraph";
+  if (event.inputType.startsWith("format")
+    || (adds && logoText.textContent.length >= LOGO_MAX_CHARS)) event.preventDefault();
+});
+logoText.addEventListener("paste", (event) => {
+  event.preventDefault();
+  const room = Math.max(0, LOGO_MAX_CHARS - logoText.textContent.length);
+  const plain = event.clipboardData.getData("text/plain").replace(/\s*\n\s*/g, " ").slice(0, room);
+  document.execCommand("insertText", false, plain);
+});
+logoText.addEventListener("drop", (event) => event.preventDefault());
+logoText.addEventListener("input", () => {
+  if (!logoText.textContent.trim()) logoText.textContent = "";
+  scheduleLogoFit();
+});
+scheduleLogoFit();
+
 let metaFrame = 0;
 function updateTopMeta() {
   metaFrame = 0;
@@ -173,19 +275,6 @@ window.addEventListener("scroll", () => {
   if (!metaFrame) metaFrame = requestAnimationFrame(updateTopMeta);
 }, { passive: true });
 updateTopMeta();
-
-nextButton.addEventListener("click", () => {
-  const currentPanel = panels.findIndex(
-    (panel) => panel.getBoundingClientRect().bottom > window.innerHeight * 0.5,
-  );
-  const nextPanel = panels[currentPanel + 1];
-  const behavior = reducedMotion.matches ? "auto" : "smooth";
-  if (nextPanel) {
-    nextPanel.scrollIntoView({ behavior, block: "start" });
-  } else {
-    window.scrollTo({ top: 0, behavior });
-  }
-});
 
 const signupDialog = document.querySelector(".signup-dialog");
 const signupTrigger = document.querySelector(".signup-trigger");
@@ -222,7 +311,21 @@ const prototypeView = document.querySelector(".prototype-view");
 const prototypeTrigger = document.querySelector(".prototype-trigger");
 const prototypeBack = prototypeView.querySelector(".prototype-back");
 const story = document.querySelector(".story");
+
+// El lado negro es un lienzo: la flecha del centro muestra (o esconde) la información del lado blanco.
+function setRevealed(revealed) {
+  document.body.classList.toggle("is-intro", !revealed);
+  story.inert = !revealed;
+  story.setAttribute("aria-hidden", String(!revealed));
+  nextButton.setAttribute("aria-expanded", String(revealed));
+  nextButton.setAttribute("aria-label", revealed ? "Volver al lienzo" : "Mostrar la información");
+}
+nextButton.addEventListener("click", () => {
+  setRevealed(document.body.classList.contains("is-intro"));
+});
+setRevealed(false);
 function setPrototypeOpen(open) {
+  if (open) setRevealed(true);
   document.body.classList.toggle("is-prototype-open", open);
   prototypeTrigger.setAttribute("aria-expanded", String(open));
   prototypeView.setAttribute("aria-hidden", String(!open));

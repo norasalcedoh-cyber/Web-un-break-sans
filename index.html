@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
   </head>
-  <body>
+  <body class="is-intro">
     <main class="home" id="inicio">
       <header class="fixed-meta">
         <a href="#inicio">TIPOGRAFÍA EXPERIMENTAL</a>
@@ -479,8 +479,14 @@
           <span>EXTENSIÓN DE GOOGLE</span>
         </div>
         <div class="logo-stage">
-          <h1 class="logo-type" aria-label="UN-BREAK"><span aria-hidden="true">UN-<br>BREAK</span></h1>
-          <span class="logo-caption" aria-hidden="true">404 FOUND</span>
+          <div class="logo-block">
+            <h1 class="logo-type"><span class="logo-text" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Escribe lo que quieras: el texto se rompe con los parámetros">UN-<br>BREAK</span></h1>
+            <span class="logo-caret" aria-hidden="true" hidden></span>
+            <div class="logo-foot">
+              <span class="logo-caption" aria-hidden="true">404 FOUND</span>
+              <p class="logo-hint" aria-hidden="true">ESCRIBE LO QUE QUIERAS</p>
+            </div>
+          </div>
         </div>
         <div class="identity__meta identity__meta--bottom" aria-hidden="true">
           <span>NORA SALCEDO</span>
@@ -496,7 +502,7 @@
         </fieldset>
       </aside>
 
-      <button class="axis-symbol" type="button" aria-label="Avanzar a la siguiente sección">
+      <button class="axis-symbol" type="button" aria-label="Mostrar la información" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </main>

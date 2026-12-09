@@ -1,28 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
-
-@font-face {
-  font-family: "Instagram Sans";
-  src: url("font/instagram-sans-2/Instagram Sans.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Instagram Sans";
-  src: url("font/instagram-sans-2/Instagram Sans Medium.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Instagram Sans";
-  src: url("font/instagram-sans-2/Instagram Sans Bold.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap");
 
 @font-face {
   font-family: "UN-BREAK";
@@ -57,7 +33,7 @@
   --paper: var(--wall);
   --gray: #888888;
   --black-45: rgb(var(--black-rgb) / 45%);
-  --font-secondary: "Instagram Sans", sans-serif;
+  --font-secondary: "Plus Jakarta Sans", sans-serif;
   --grain-gradient: linear-gradient(125deg, var(--lime) 20%, var(--lime-shade) 85%);
 }
 
@@ -2610,6 +2586,7 @@ body.is-prototype-open {
 
 .platform-label {
   font-family: var(--font-secondary);
+  font-weight: 300;
   font-size: clamp(1.05rem, 1.6vw, 1.5rem);
   letter-spacing: normal !important;
 }
@@ -2924,4 +2901,309 @@ body.is-prototype-open {
   .identity__meta:not(.identity__meta--bottom) {
     display: none;
   }
+}
+
+/* ---------- Lienzo: el lado negro ocupa toda la pantalla hasta que se pulsa la flecha ---------- */
+body {
+  overflow-x: clip;
+}
+
+body.is-intro {
+  overflow: hidden;
+}
+
+.identity {
+  transition: right 0.75s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+.is-intro .identity {
+  right: 0;
+}
+
+.story {
+  transition: transform 0.75s cubic-bezier(0.77, 0, 0.18, 1), visibility 0s;
+}
+
+.is-intro .story {
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.75s cubic-bezier(0.77, 0, 0.18, 1), visibility 0s linear 0.75s;
+}
+
+.is-intro .fixed-meta {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Los botones de arriba pasan a ser claros porque ahora caen sobre el negro. */
+.is-intro .header-actions {
+  --text: #D2D2D2;
+  --glass: rgb(var(--off-white-rgb) / 6%);
+  --surface: var(--black);
+}
+
+:root[data-theme="dark"] .is-intro .header-actions {
+  --text: var(--black);
+  --glass: rgb(var(--black-rgb) / 4%);
+  --surface: #D2D2D2;
+}
+
+/* El título es un texto editable que se ajusta solo al espacio disponible. */
+.logo-stage {
+  align-items: flex-start;
+}
+
+.logo-block {
+  width: max-content;
+  max-width: none;
+  font-size: 28cqw;
+}
+
+.logo-type {
+  font-size: 1em;
+}
+
+.logo-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 1.4rem;
+  margin-top: 0.1em;
+}
+
+.logo-caption {
+  display: block;
+  margin: 0;
+  font-size: 0.2857em;
+}
+
+.logo-text {
+  display: block;
+  outline: none;
+  caret-color: var(--lime);
+  padding-right: 0.08em;
+  white-space: nowrap;
+}
+
+.logo-text:empty::before {
+  content: "ESCRIBE AQUÍ";
+  opacity: 0.3;
+}
+
+.logo-text:focus-visible {
+  outline: 2px dashed rgb(212 245 46 / 55%);
+  outline-offset: 0.06em;
+}
+
+.logo-hint {
+  margin: 0 0 0.3rem;
+  white-space: nowrap;
+  font-size: 0.62rem;
+  font-weight: 700;
+  word-spacing: 0.35em;
+  opacity: 0.55;
+}
+
+/* La flecha: en el lienzo apunta a la derecha (mostrar); con la info abierta, a la izquierda (volver). */
+.axis-symbol {
+  transition: transform 0.3s ease, opacity 0.3s ease, left 0.75s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+@media (min-width: 681px) {
+  .logo-stage {
+    padding-right: 0.8rem;
+  }
+
+  .is-intro .identity__meta {
+    padding-right: 27rem;
+    flex-wrap: nowrap;
+  }
+
+  .is-intro .identity {
+    gap: 0.6rem;
+  }
+
+  .is-intro .type-controls {
+    max-width: 72rem;
+  }
+
+  .axis-symbol,
+  .axis-symbol:hover {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  .is-intro .axis-symbol,
+  .is-intro .axis-symbol:hover {
+    left: calc(100% - 3.5rem);
+    transform: translate(-50%, -50%) rotate(-90deg);
+  }
+
+  .axis-symbol:hover {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 65%), 0 6px 22px rgb(var(--black-rgb) / 22%);
+  }
+}
+
+@media (max-width: 680px) {
+  .identity {
+    transition: none;
+  }
+
+  .is-intro .identity {
+    height: 100svh;
+    padding-bottom: 4.6rem;
+  }
+
+  .is-intro .story {
+    transform: none;
+    opacity: 0;
+    transition: none;
+  }
+
+  .logo-caption {
+    font-size: 0.41em;
+  }
+
+  .logo-hint {
+    display: none;
+  }
+
+  .is-intro .logo-hint {
+    display: block;
+  }
+
+  .is-intro .logo-type br {
+    display: block;
+  }
+
+  .axis-symbol {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .axis-symbol,
+  .axis-symbol:hover {
+    transform: translate(-50%, -50%) rotate(180deg);
+  }
+
+  .is-intro .axis-symbol,
+  .is-intro .axis-symbol:hover {
+    top: calc(100svh - 2.4rem);
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (max-width: 680px) and (max-height: 600px) {
+  .is-intro .identity {
+    position: fixed;
+    inset: 0;
+    height: auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .axis-symbol,
+  .is-intro .axis-symbol {
+    top: auto;
+    right: 1rem;
+    bottom: 1rem;
+    left: auto;
+  }
+
+  .axis-symbol,
+  .axis-symbol:hover {
+    transform: rotate(180deg);
+  }
+
+  .is-intro .axis-symbol,
+  .is-intro .axis-symbol:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .identity,
+  .story,
+  .is-intro .story,
+  .axis-symbol {
+    transition: none;
+  }
+}
+
+/* En el lienzo la flecha cae sobre el lado negro (o gris en modo oscuro): toma sus colores. */
+.is-intro .axis-symbol {
+  --text: #D2D2D2;
+  --glass: rgb(var(--off-white-rgb) / 6%);
+  --glass-border: rgb(var(--off-white-rgb) / 18%);
+}
+
+:root[data-theme="dark"] .is-intro .axis-symbol {
+  --text: var(--black);
+  --glass: rgb(var(--black-rgb) / 4%);
+  --glass-border: rgb(var(--black-rgb) / 16%);
+}
+
+/* Con el lienzo ancho, los cuatro parámetros van en una sola fila y dejan más alto al título.
+   La regla mira el ancho de la banda negra, así que también se adapta al abrir la info. */
+.identity {
+  container-type: inline-size;
+}
+
+@container (min-width: 900px) {
+  .type-controls {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Cursor de escritura propio: una sola barra, siempre visible y parpadeante, tanto antes de hacer clic
+   como mientras se escribe. El cursor nativo (fino) se esconde para que no haya dos distintos. */
+.logo-block {
+  position: relative;
+}
+
+.logo-text {
+  caret-color: transparent;
+}
+
+.logo-caret {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.045em;
+  background: var(--lime);
+  pointer-events: none;
+  animation: caret-blink 1.1s steps(1, end) infinite;
+}
+
+.logo-caret[hidden] {
+  display: none;
+}
+
+:root[data-theme="dark"] .logo-caret {
+  background: var(--text);
+}
+
+@keyframes caret-blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-caret {
+    animation: none;
+  }
+}
+
+/* Plus Jakarta Sans es la tipografía secundaria de toda la app: la jerarquía sale de sus pesos
+   (300 etiquetas ligeras, 400 texto, 600 entradillas, 800 títulos y énfasis). */
+.panel p strong,
+.info-intro strong,
+.signup-intro strong {
+  font-weight: 800;
+}
+
+/* Los controles de formulario no traen su propia tipografía: heredan Plus Jakarta Sans. */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
