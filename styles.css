@@ -3046,8 +3046,9 @@ body.is-intro {
 }
 
 @media (max-width: 680px) {
+  /* El lienzo se encoge hasta la banda y la info sube desde abajo; el título se readapta a cada paso. */
   .identity {
-    transition: none;
+    transition: height 0.75s cubic-bezier(0.77, 0, 0.18, 1), padding-bottom 0.75s cubic-bezier(0.77, 0, 0.18, 1);
   }
 
   .is-intro .identity {
@@ -3055,30 +3056,40 @@ body.is-intro {
     padding-bottom: 4.6rem;
   }
 
+  /* La info sube tapando el fondo: sin fundido, para que no asome el degradado de detrás. */
+  .story {
+    transition: transform 0.75s cubic-bezier(0.77, 0, 0.18, 1), visibility 0s;
+  }
+
   .is-intro .story {
-    transform: none;
+    transform: translateY(40svh);
+    transition: transform 0.75s cubic-bezier(0.77, 0, 0.18, 1), visibility 0s linear 0.75s;
+  }
+
+  /* Con la banda encogida el aviso chocaría con el botón de descarga: se desvanece al abrir. */
+  .logo-hint {
+    transition: opacity 0.3s ease;
+  }
+
+  body:not(.is-intro) .logo-hint {
     opacity: 0;
-    transition: none;
+  }
+
+  /* Siempre dos líneas («UN-» y «BREAK»): así no hay salto de una disposición a otra. */
+  .logo-type {
+    line-height: 0.86;
+  }
+
+  .logo-type br {
+    display: inline;
   }
 
   .logo-caption {
-    font-size: 0.41em;
-  }
-
-  .logo-hint {
-    display: none;
-  }
-
-  .is-intro .logo-hint {
-    display: block;
-  }
-
-  .is-intro .logo-type br {
-    display: block;
+    font-size: 0.2857em;
   }
 
   .axis-symbol {
-    transition: transform 0.3s ease, opacity 0.3s ease;
+    transition: transform 0.3s ease, opacity 0.3s ease, top 0.75s cubic-bezier(0.77, 0, 0.18, 1);
   }
 
   .axis-symbol,
@@ -3094,6 +3105,11 @@ body.is-intro {
 }
 
 @media (max-width: 680px) and (max-height: 600px) {
+  .identity,
+  .axis-symbol {
+    transition: none;
+  }
+
   .is-intro .identity {
     position: fixed;
     inset: 0;
@@ -3208,4 +3224,37 @@ input,
 select,
 textarea {
   font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .identity,
+  .story,
+  .is-intro .story,
+  .axis-symbol,
+  .logo-stage {
+    transition: none;
+  }
+}
+
+/* Móvil: la banda negra pasa de casi la mitad a poco más de un tercio de la pantalla (la info gana espacio)
+   y los cuatro parámetros se compactan en una sola fila. El escritorio no cambia. */
+@media (max-width: 680px) {
+  :root {
+    --identity-height: clamp(16.5rem, 36svh, 21rem);
+  }
+
+  .type-controls {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.2rem 0.55rem;
+    padding: 0.45rem 0.6rem 0.5rem;
+    font-size: 0.5rem;
+  }
+
+  .type-control {
+    gap: 0.1rem 0.3rem;
+  }
+
+  .type-control input {
+    height: 14px;
+  }
 }
