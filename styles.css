@@ -3012,19 +3012,21 @@ body.is-intro {
 @media (min-width: 681px) {
   .logo-stage {
     padding-right: 0.8rem;
+    transition: padding-right 0.75s cubic-bezier(0.77, 0, 0.18, 1);
   }
 
-  .is-intro .identity__meta {
+  /* En el lienzo la flecha vive en el borde derecho: el texto le deja sitio. */
+  .is-intro .logo-stage {
+    padding-right: 4.8rem;
+  }
+
+  .is-intro .identity__meta:not(.identity__meta--bottom) {
     padding-right: 27rem;
     flex-wrap: nowrap;
   }
 
   .is-intro .identity {
     gap: 0.6rem;
-  }
-
-  .is-intro .type-controls {
-    max-width: 72rem;
   }
 
   .axis-symbol,
