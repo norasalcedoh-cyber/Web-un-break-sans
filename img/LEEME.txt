@@ -1,2 +1,4 @@
-Archivos que espera la web (copiar aquí y añadir el nombre a MEDIOS en script.js):
-scroll-demo.mp4
+Vídeos que espera el prototipo (copiar aquí y añadir el nombre a MEDIOS en script.js):
+
+Móvil:    instagram-phone.mp4  tiktok-phone.mp4  x-phone.mp4  facebook-phone.mp4  youtube-phone.mp4
+Ordenador: instagram-desktop.mp4  tiktok-desktop.mp4  x-desktop.mp4  facebook-desktop.mp4  youtube-desktop.mp4

@@ -1,6 +1,7 @@
 /* IMÁGENES Y VÍDEO DISPONIBLES
+   Vídeos del prototipo: <app>-phone.mp4 y <app>-desktop.mp4, con app = instagram, tiktok, x, facebook o youtube.
    Cuando copies un archivo en la carpeta img/, escribe aquí su nombre.
-   Ejemplo: const MEDIOS = ["prototipo-kern.jpg", "scroll-demo.mp4"];
+   Ejemplo: const MEDIOS = ["instagram-phone.mp4", "instagram-desktop.mp4"];
    Mientras no esté en la lista, se ve un hueco gris y no se pide nada (sin errores 404). */
 const MEDIOS = [];
 document.querySelectorAll("[data-src]").forEach((medio) => {
@@ -357,3 +358,76 @@ window.addEventListener("resize", () => jumpPlatform(platformIndex));
 document.addEventListener("visibilitychange", runPlatformRotator);
 reducedMotion.addEventListener("change", runPlatformRotator);
 runPlatformRotator();
+
+// Desplegable de apps: el del móvil y el del ordenador van a la par y enseñan el mockup de esa app.
+const appMenus = [...document.querySelectorAll(".app-menu")];
+function setMenuOpen(menu, open, focusOption = false) {
+  const button = menu.querySelector(".app-select");
+  const list = menu.querySelector(".app-options");
+  button.setAttribute("aria-expanded", String(open));
+  list.hidden = !open;
+  if (open && focusOption) list.querySelector('[aria-selected="true"]').focus();
+}
+function closeMenus(except) {
+  appMenus.forEach((menu) => { if (menu !== except) setMenuOpen(menu, false); });
+}
+function showApp(app) {
+  appMenus.forEach((menu) => {
+    menu.querySelectorAll("[role=option]").forEach((option) => {
+      const selected = option.dataset.app === app;
+      option.setAttribute("aria-selected", String(selected));
+      if (selected) menu.querySelector(".app-select__value").textContent = option.textContent.slice(2);
+    });
+  });
+  document.querySelectorAll(".media[data-app]").forEach((screen) => {
+    const active = screen.dataset.app === app;
+    screen.hidden = !active;
+    const video = screen.querySelector("video");
+    if (!video || video.hidden) return;
+    if (active) video.play().catch(() => {});
+    else video.pause();
+  });
+}
+appMenus.forEach((menu) => {
+  const button = menu.querySelector(".app-select");
+  const list = menu.querySelector(".app-options");
+  const options = [...list.querySelectorAll("[role=option]")];
+  const choose = (option) => {
+    showApp(option.dataset.app);
+    setMenuOpen(menu, false);
+    button.focus();
+  };
+  button.addEventListener("click", () => {
+    closeMenus(menu);
+    setMenuOpen(menu, list.hidden, true);
+  });
+  button.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    event.preventDefault();
+    closeMenus(menu);
+    setMenuOpen(menu, true, true);
+  });
+  options.forEach((option, index) => {
+    option.addEventListener("click", () => choose(option));
+    option.addEventListener("keydown", (event) => {
+      const moves = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: options.length - 1 };
+      if (event.key in moves) {
+        event.preventDefault();
+        options[(moves[event.key] + options.length) % options.length].focus();
+      } else if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        choose(option);
+      } else if (event.key === "Escape") {
+        event.stopPropagation();
+        setMenuOpen(menu, false);
+        button.focus();
+      } else if (event.key === "Tab") {
+        setMenuOpen(menu, false);
+      }
+    });
+  });
+});
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".app-menu")) closeMenus();
+});
+showApp("instagram");

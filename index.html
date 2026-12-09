@@ -40,20 +40,54 @@
           <button class="prototype-back" type="button">← VOLVER</button>
         </div>
         <div class="demo-phone-stage prototype-panel" id="panel-phone" role="tabpanel" aria-labelledby="tab-phone">
+          <div class="app-picker">
+            <span class="app-picker__label" id="app-label-phone">APP</span>
+            <div class="app-menu">
+              <button class="app-select" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="app-label-phone app-value-phone"><span class="app-select__value" id="app-value-phone">INSTAGRAM</span></button>
+              <ul class="app-options" role="listbox" aria-labelledby="app-label-phone" hidden>
+                <li role="option" tabindex="-1" data-app="instagram" aria-selected="true"><span class="app-options__number">01</span><span>INSTAGRAM</span></li>
+                <li role="option" tabindex="-1" data-app="tiktok" aria-selected="false"><span class="app-options__number">02</span><span>TIKTOK</span></li>
+                <li role="option" tabindex="-1" data-app="x" aria-selected="false"><span class="app-options__number">03</span><span>X</span></li>
+                <li role="option" tabindex="-1" data-app="facebook" aria-selected="false"><span class="app-options__number">04</span><span>FACEBOOK</span></li>
+                <li role="option" tabindex="-1" data-app="youtube" aria-selected="false"><span class="app-options__number">05</span><span>YOUTUBE</span></li>
+              </ul>
+            </div>
+          </div>
           <div class="demo-phone">
             <div class="demo-phone__screen">
-              <figure class="media media--pantalla"><video data-src="img/scroll-demo.mp4" aria-label="Demostración en el móvil: la letra se rompe al hacer scroll" muted loop playsinline hidden></video><span class="media__nombre">scroll-demo.mp4</span></figure>
+              <figure class="media media--pantalla" data-app="instagram"><video data-src="img/instagram-phone.mp4" aria-label="Instagram en el móvil: la letra se rompe al hacer scroll" muted loop playsinline hidden></video><span class="media__nombre">instagram-phone.mp4</span></figure>
+              <figure class="media media--pantalla" data-app="tiktok" hidden><video data-src="img/tiktok-phone.mp4" aria-label="TikTok en el móvil: la letra se rompe al hacer scroll" muted loop playsinline hidden></video><span class="media__nombre">tiktok-phone.mp4</span></figure>
+              <figure class="media media--pantalla" data-app="x" hidden><video data-src="img/x-phone.mp4" aria-label="X en el móvil: la letra se rompe al hacer scroll" muted loop playsinline hidden></video><span class="media__nombre">x-phone.mp4</span></figure>
+              <figure class="media media--pantalla" data-app="facebook" hidden><video data-src="img/facebook-phone.mp4" aria-label="Facebook en el móvil: la letra se rompe al hacer scroll" muted loop playsinline hidden></video><span class="media__nombre">facebook-phone.mp4</span></figure>
+              <figure class="media media--pantalla" data-app="youtube" hidden><video data-src="img/youtube-phone.mp4" aria-label="YouTube en el móvil: la letra se rompe al hacer scroll" muted loop playsinline hidden></video><span class="media__nombre">youtube-phone.mp4</span></figure>
             </div>
             <span class="demo-phone__island" aria-hidden="true"></span>
             <span class="demo-phone__home" aria-hidden="true"></span>
           </div>
         </div>
         <div class="demo-desktop-stage prototype-panel" id="panel-desktop" role="tabpanel" aria-labelledby="tab-desktop" hidden>
+          <div class="app-picker">
+            <span class="app-picker__label" id="app-label-desktop">APP</span>
+            <div class="app-menu">
+              <button class="app-select" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="app-label-desktop app-value-desktop"><span class="app-select__value" id="app-value-desktop">INSTAGRAM</span></button>
+              <ul class="app-options" role="listbox" aria-labelledby="app-label-desktop" hidden>
+                <li role="option" tabindex="-1" data-app="instagram" aria-selected="true"><span class="app-options__number">01</span><span>INSTAGRAM</span></li>
+                <li role="option" tabindex="-1" data-app="tiktok" aria-selected="false"><span class="app-options__number">02</span><span>TIKTOK</span></li>
+                <li role="option" tabindex="-1" data-app="x" aria-selected="false"><span class="app-options__number">03</span><span>X</span></li>
+                <li role="option" tabindex="-1" data-app="facebook" aria-selected="false"><span class="app-options__number">04</span><span>FACEBOOK</span></li>
+                <li role="option" tabindex="-1" data-app="youtube" aria-selected="false"><span class="app-options__number">05</span><span>YOUTUBE</span></li>
+              </ul>
+            </div>
+          </div>
           <div class="demo-laptop">
             <div class="demo-laptop__lid">
               <span class="demo-laptop__camera" aria-hidden="true"></span>
               <div class="demo-laptop__screen">
-                <figure class="media media--pantalla"><video data-src="img/scroll-demo.mp4" aria-label="Demostración en el ordenador: la letra se rompe al hacer scroll" muted loop playsinline hidden></video><span class="media__nombre">scroll-demo.mp4</span></figure>
+                <figure class="media media--pantalla" data-app="instagram"><video data-src="img/instagram-desktop.mp4" aria-label="Instagram en el ordenador: la letra se rompe al hacer scroll" muted loop playsinline hidden></video><span class="media__nombre">instagram-desktop.mp4</span></figure>
+                <figure class="media media--pantalla" data-app="tiktok" hidden><video data-src="img/tiktok-desktop.mp4" aria-label="TikTok en el ordenador: la letra se rompe al hacer scroll" muted loop playsinline hidden></video><span class="media__nombre">tiktok-desktop.mp4</span></figure>
+                <figure class="media media--pantalla" data-app="x" hidden><video data-src="img/x-desktop.mp4" aria-label="X en el ordenador: la letra se rompe al hacer scroll" muted loop playsinline hidden></video><span class="media__nombre">x-desktop.mp4</span></figure>
+                <figure class="media media--pantalla" data-app="facebook" hidden><video data-src="img/facebook-desktop.mp4" aria-label="Facebook en el ordenador: la letra se rompe al hacer scroll" muted loop playsinline hidden></video><span class="media__nombre">facebook-desktop.mp4</span></figure>
+                <figure class="media media--pantalla" data-app="youtube" hidden><video data-src="img/youtube-desktop.mp4" aria-label="YouTube en el ordenador: la letra se rompe al hacer scroll" muted loop playsinline hidden></video><span class="media__nombre">youtube-desktop.mp4</span></figure>
               </div>
             </div>
             <div class="demo-laptop__base" aria-hidden="true"><span></span></div>
@@ -454,6 +488,7 @@
         </div>
         <fieldset class="type-controls">
           <legend>PARÁMETROS DE LA TIPOGRAFÍA</legend>
+          <a class="font-download" href="font/un-break-3copia-VF.ttf" download="UN-BREAK.ttf">DESCARGAR TIPOGRAFÍA</a>
           <label class="type-control"><span>SCRL</span><input type="range" min="0" max="100" value="0" data-axis="SCRL"><output>0</output></label>
           <label class="type-control"><span>FRAG</span><input type="range" min="0" max="100" value="0" data-axis="FRAG"><output>0</output></label>
           <label class="type-control"><span>KERN</span><input type="range" min="0" max="100" value="0" data-axis="KERN"><output>0</output></label>
