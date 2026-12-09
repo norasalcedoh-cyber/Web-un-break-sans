@@ -2873,3 +2873,48 @@ body.is-prototype-open {
 .app-options li span {
   letter-spacing: normal !important;
 }
+
+/* Móvil: el mockup se escala con su proporción para caber en lo que queda bajo la banda negra.
+   Esquinas, isla y barra se miden con el ancho del móvil, así no se deforma al encogerse. */
+@media (max-width: 680px) {
+  .prototype-view {
+    padding-top: 1rem;
+  }
+
+  .prototype-view__top {
+    padding-bottom: 0.6rem;
+  }
+
+  .prototype-view .demo-desktop-stage {
+    gap: 0.6rem;
+    padding: 0;
+  }
+
+  .prototype-view .demo-phone-stage {
+    container-type: inline-size;
+    gap: 0.6rem;
+    padding: 0;
+  }
+
+  .prototype-view .demo-phone {
+    --phone-w: max(7.5rem, min(58cqi, 15rem, calc((100svh - var(--identity-height) - 11rem) * 9 / 19.5)));
+    width: var(--phone-w);
+    min-width: 0;
+    padding: calc(var(--phone-w) * 0.03);
+    border-radius: calc(var(--phone-w) * 0.19);
+  }
+
+  .prototype-view .demo-phone__screen {
+    border-radius: calc(var(--phone-w) * 0.16);
+  }
+
+  .prototype-view .demo-phone__island {
+    top: calc(var(--phone-w) * 0.06);
+    height: calc(var(--phone-w) * 0.075);
+  }
+
+  .prototype-view .demo-phone__home {
+    bottom: calc(var(--phone-w) * 0.05);
+    height: 3px;
+  }
+}
