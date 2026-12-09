@@ -2918,3 +2918,10 @@ body.is-prototype-open {
     height: 3px;
   }
 }
+
+/* Móvil: los textos de arriba de la banda negra (UN-BREAK® y EXTENSIÓN DE GOOGLE) solo se ven en escritorio. */
+@media (max-width: 680px) {
+  .identity__meta:not(.identity__meta--bottom) {
+    display: none;
+  }
+}
