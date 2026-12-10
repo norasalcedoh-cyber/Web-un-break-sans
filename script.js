@@ -194,6 +194,8 @@ function lastTextNode(root) {
   while (walker.nextNode()) last = walker.currentNode;
   return last;
 }
+// Mientras se escribe solo al entrar, indica dónde va la barra.
+let typingRange = null;
 function placeLogoCaret() {
   const style = getComputedStyle(logoText);
   const size = parseFloat(style.fontSize);
@@ -208,7 +210,9 @@ function placeLogoCaret() {
   }
   // Posición del punto de escritura (o del final del texto).
   let range = null;
-  if (editing) {
+  if (typingRange) {
+    range = typingRange;
+  } else if (editing) {
     range = selection.getRangeAt(0).cloneRange();
   } else {
     const last = lastTextNode(logoText);
@@ -265,6 +269,59 @@ logoText.addEventListener("input", () => {
   scheduleLogoFit();
 });
 scheduleLogoFit();
+
+// Al entrar, UN-BREAK se escribe letra a letra. El texto que falta ya ocupa su sitio
+// (invisible), así el título no cambia de tamaño ni se mueve mientras aparece.
+const LOGO_LINES = ["UN-", "BREAK"];
+let typingTimer = 0;
+function showTyped(line, count) {
+  logoText.textContent = "";
+  LOGO_LINES.forEach((word, index) => {
+    const length = index < line ? word.length : index === line ? count : 0;
+    const typed = document.createTextNode(word.slice(0, length));
+    const ghost = document.createElement("span");
+    ghost.className = "logo-ghost";
+    ghost.textContent = word.slice(length);
+    if (index) logoText.append(document.createElement("br"));
+    logoText.append(typed, ghost);
+    if (index === line) {
+      typingRange = document.createRange();
+      typingRange.setStart(length ? typed : ghost.firstChild, length);
+      typingRange.collapse(true);
+    }
+  });
+  placeLogoCaret();
+}
+function finishTyping() {
+  if (!typingRange) return;
+  clearTimeout(typingTimer);
+  typingRange = null;
+  logoText.innerHTML = LOGO_LINES.join("<br>");
+  placeLogoCaret();
+}
+function startTyping() {
+  if (reducedMotion.matches) return;
+  const steps = LOGO_LINES.flatMap((word, line) =>
+    Array.from({ length: word.length + 1 }, (_, count) => [line, count]));
+  let step = 0;
+  showTyped(...steps[0]);
+  const next = () => {
+    step += 1;
+    if (step === steps.length) {
+      finishTyping();
+      return;
+    }
+    showTyped(...steps[step]);
+    // Ritmo irregular, como una persona, con una pausa antes de la segunda línea.
+    const pause = steps[step][1] === LOGO_LINES[steps[step][0]].length ? 230 : 60 + Math.random() * 80;
+    typingTimer = setTimeout(next, pause);
+  };
+  document.fonts.ready.then(() => { typingTimer = setTimeout(next, 350); });
+}
+// Si alguien hace clic o entra con el teclado antes de que termine, el texto aparece entero.
+logoText.addEventListener("pointerdown", finishTyping);
+logoText.addEventListener("focus", finishTyping);
+startTyping();
 
 let metaFrame = 0;
 function updateTopMeta() {

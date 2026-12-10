@@ -2929,3 +2929,6 @@ body :is(.fixed-meta, .fixed-meta a, .prototype-trigger, .signup-trigger, .proto
 @media (max-width: 680px) {
   body:not(.is-intro) .identity__meta--bottom span:last-child { visibility: hidden; }
 }
+
+/* Letras que aún no se han «escrito» */
+.logo-ghost { visibility: hidden; }
