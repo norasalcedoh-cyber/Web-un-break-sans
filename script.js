@@ -335,7 +335,27 @@ updateTopMeta();
 
 const signupDialog = document.querySelector(".signup-dialog");
 const signupTrigger = document.querySelector(".signup-trigger");
-signupTrigger.addEventListener("click", () => signupDialog.showModal());
+// Step 1 explains how to install the extension; step 2 lists the apps.
+const signupSteps = [...signupDialog.querySelectorAll(".signup-step")];
+const signupStepLabel = signupDialog.querySelector(".signup-step-label");
+function showSignupStep(name) {
+  signupSteps.forEach((step) => { step.hidden = step.dataset.step !== name; });
+  const isApps = name === "apps";
+  signupStepLabel.textContent = isApps ? "PASO 2 / 2 — ELIGE UNA APP" : "PASO 1 / 2 — INSTALACIÓN";
+  signupDialog.setAttribute("aria-labelledby", isApps ? "signup-apps-title" : "signup-title");
+}
+signupTrigger.addEventListener("click", () => {
+  showSignupStep("install");
+  signupDialog.showModal();
+});
+signupDialog.querySelector(".signup-next").addEventListener("click", () => {
+  showSignupStep("apps");
+  document.getElementById("signup-apps-title").focus();
+});
+signupDialog.querySelector(".signup-prev").addEventListener("click", () => {
+  showSignupStep("install");
+  signupDialog.querySelector(".signup-next").focus();
+});
 signupDialog.querySelector(".signup-close")
   .addEventListener("click", () => signupDialog.close());
 // Clicking the backdrop (outside the inner panel) closes the dialog too.

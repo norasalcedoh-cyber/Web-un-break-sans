@@ -2932,3 +2932,116 @@ body :is(.fixed-meta, .fixed-meta a, .prototype-trigger, .signup-trigger, .proto
 
 /* Letras que aún no se han «escrito» */
 .logo-ghost { visibility: hidden; }
+
+/* Elegir app: opciones, nota y botones del segundo paso */
+.signup-note {
+  margin: 0;
+  font-family: var(--font-secondary);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.signup-note {
+  color: var(--black-45);
+  font-size: 0.72rem;
+}
+:root[data-theme="dark"] .signup-note {
+  color: rgb(var(--off-white-rgb) / 60%);
+}
+.signup-options {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--text);
+}
+.signup-option {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.2rem 1fr auto;
+  align-items: center;
+  padding: 0.9rem 0.4rem;
+  border-bottom: 1px solid var(--text);
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.25s ease, padding 0.25s ease;
+}
+.signup-option::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--option-color);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(.22, 1, .36, 1);
+}
+.signup-option:hover,
+.signup-option:focus-visible {
+  padding-left: 1rem;
+  color: var(--option-text, var(--black));
+  outline: none;
+}
+.signup-option:hover::before,
+.signup-option:focus-visible::before {
+  transform: scaleX(1);
+}
+.signup-option__number {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.signup-option__name {
+  font-size: clamp(1.3rem, 5vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+.signup-option__arrow {
+  font-size: 1.2rem;
+  transition: transform 0.25s ease;
+}
+.signup-option:hover .signup-option__arrow,
+.signup-option:focus-visible .signup-option__arrow {
+  transform: translate(3px, -3px);
+}
+.signup-note {
+  letter-spacing: normal !important;
+}
+.signup-next {
+  padding: 0.75rem 1.1rem;
+  border: 1px solid var(--text);
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--surface);
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.signup-next:hover,
+.signup-next:focus-visible {
+  background: transparent;
+  color: var(--text);
+}
+.signup-prev {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.65rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.signup-prev:hover,
+.signup-prev:focus-visible {
+  text-decoration: underline;
+}
+@media (prefers-reduced-motion: reduce) {
+.signup-option,
+.signup-option::before,
+.signup-option__arrow { transition: none; }
+}
+
+.signup-option__number, .signup-prev { font-size: 0.6875rem !important; }
+.signup-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }

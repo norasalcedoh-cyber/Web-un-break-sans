@@ -127,10 +127,10 @@
       <dialog class="signup-dialog" id="signup-dialog" aria-labelledby="signup-title">
         <div class="signup-dialog__inner">
           <div class="signup-dialog__top">
-            <span class="index">INSTALACIÓN</span>
+            <span class="index signup-step-label">PASO 1 / 2 — INSTALACIÓN</span>
             <button class="signup-close" type="button" aria-label="Cerrar">✕</button>
           </div>
-          <div class="signup-step">
+          <div class="signup-step" data-step="install">
             <h2 class="signup-title" id="signup-title">INSTALA LA<br>EXTENSIÓN</h2>
             <p class="signup-intro"><span class="keyword" style="--keyword-color: #D4F52E">UN-BREAK</span> funciona en Google Chrome, desde un ordenador, sin cuenta.</p>
             <ol class="signup-steps">
@@ -141,7 +141,21 @@
             </ol>
             <div class="signup-actions">
               <a class="install-button" href="https://github.com/norasalcedoh-cyber/un-break-sans.-extensi-n-tipo/raw/main/un-break-extension.zip">DESCARGAR EXTENSIÓN</a>
+              <button class="signup-next" type="button">ELEGIR APP →</button>
             </div>
+          </div>
+          <div class="signup-step" data-step="apps" hidden>
+            <h2 class="signup-title" id="signup-apps-title" tabindex="-1">CINCO<br>REDES</h2>
+            <p class="signup-intro">Con <span class="keyword" style="--keyword-color: #D4F52E">UN-BREAK</span> no hace falta cuenta: todo se queda en tu navegador. Estas son las redes en las que actúa.</p>
+            <ul class="signup-options">
+              <li><a class="signup-option" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" style="--option-color: #E6007E; --option-text: #FFFFFF"><span class="signup-option__number">01</span><span class="signup-option__name">INSTAGRAM</span><span class="signup-option__arrow" aria-hidden="true">↗</span></a></li>
+              <li><a class="signup-option" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" style="--option-color: #25F4EE"><span class="signup-option__number">02</span><span class="signup-option__name">TIKTOK</span><span class="signup-option__arrow" aria-hidden="true">↗</span></a></li>
+              <li><a class="signup-option" href="https://x.com/" target="_blank" rel="noopener noreferrer" style="--option-color: #000000; --option-text: #FFFFFF"><span class="signup-option__number">03</span><span class="signup-option__name">X</span><span class="signup-option__arrow" aria-hidden="true">↗</span></a></li>
+              <li><a class="signup-option" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" style="--option-color: #1877F2; --option-text: #FFFFFF"><span class="signup-option__number">04</span><span class="signup-option__name">FACEBOOK</span><span class="signup-option__arrow" aria-hidden="true">↗</span></a></li>
+              <li><a class="signup-option" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" style="--option-color: #FF0000; --option-text: #FFFFFF"><span class="signup-option__number">05</span><span class="signup-option__name">YOUTUBE</span><span class="signup-option__arrow" aria-hidden="true">↗</span></a></li>
+            </ul>
+            <p class="signup-note">Cada red se abre en otra pestaña. UN-BREAK no te pide ni guarda datos.</p>
+            <button class="signup-prev" type="button">← VOLVER</button>
           </div>
         </div>
       </dialog>
