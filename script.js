@@ -576,3 +576,19 @@ document.addEventListener("click", (event) => {
   if (!event.target.closest(".app-menu")) closeMenus();
 });
 showApp("instagram");
+
+// Capturas del proceso: se amplían en una ventana, con tamaño limitado, en vez de abrirse a pantalla completa.
+const visor = document.querySelector(".visor");
+const visorImg = visor.querySelector(".visor__img");
+const visorPie = visor.querySelector(".visor__pie");
+document.querySelectorAll(".hito__capturas a").forEach((enlace) => {
+  enlace.addEventListener("click", (event) => {
+    event.preventDefault();
+    const miniatura = enlace.querySelector("img");
+    visorImg.src = enlace.href;
+    visorImg.alt = miniatura.alt;
+    visorPie.textContent = enlace.querySelector(".hito__pie").textContent;
+    visor.showModal();
+  });
+});
+visor.addEventListener("click", () => visor.close());

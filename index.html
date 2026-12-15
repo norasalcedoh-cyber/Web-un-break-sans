@@ -160,6 +160,12 @@
         </div>
       </dialog>
 
+      <dialog class="visor" aria-label="Captura ampliada">
+        <button class="visor__cerrar" type="button" aria-label="Cerrar">✕</button>
+        <img class="visor__img" alt="">
+        <p class="visor__pie"></p>
+      </dialog>
+
       <div class="story">
         <section class="panel intro page-right" aria-labelledby="intro-title">
           <div class="index">01 — INTRODUCCIÓN</div>
@@ -303,57 +309,76 @@
         <section class="panel process page-left" aria-labelledby="process-title">
           <div class="index">08 — PROCESO DE LA TIPOGRAFÍA</div>
           <h2 class="section-title" id="process-title">PROCESO DE LA<br>TIPOGRAFÍA</h2>
-          <p class="process-intro">Cada captura es una prueba en FontLab, con su fecha y el eje que se probaba.</p>
-          <div class="cinta" role="region" aria-label="Capturas del proceso de la tipografía en FontLab" tabindex="0">
-            <ul class="cinta__pista">
-              <li><img src="assets/1_15nov_inicio_c_fragmentation100.png" alt="FontLab, 15 de noviembre: prueba de FRAG al 100" width="1878" height="861" decoding="async"><span class="cinta__pie">15 NOV · FRAG AL 100</span></li>
-              <li><img src="assets/2_15nov_extremo_b_extremo.png" alt="FontLab, 15 de noviembre: prueba con los ejes al extremo" width="1878" height="861" decoding="async"><span class="cinta__pie">15 NOV · EJES AL EXTREMO</span></li>
-              <li><img src="assets/2_15nov_extremo_c_fragmentation100.png" alt="FontLab, 15 de noviembre: prueba de FRAG al 100" width="1878" height="861" decoding="async"><span class="cinta__pie">15 NOV · FRAG AL 100</span></li>
-              <li><img src="assets/2_15nov_extremo_d_kerning100.png" alt="FontLab, 15 de noviembre: prueba de KERN al 100" width="1878" height="861" decoding="async"><span class="cinta__pie">15 NOV · KERN AL 100</span></li>
-              <li><img src="assets/2_15nov_extremo_e_extremo_kerning100.png" alt="FontLab, 15 de noviembre: prueba de KERN al 100" width="1878" height="861" decoding="async"><span class="cinta__pie">15 NOV · EXTREMO + KERN</span></li>
-              <li><img src="assets/3_19nov_antes_cierre_a_kerning100.png" alt="FontLab, 19 de noviembre: prueba de KERN al 100" width="1878" height="861" decoding="async"><span class="cinta__pie">19 NOV · KERN AL 100</span></li>
-              <li><img src="assets/5_25nov_eliminar_a_kerning100.png" alt="FontLab, 25 de noviembre: prueba de KERN al 100" width="1878" height="861" decoding="async"><span class="cinta__pie">25 NOV · KERN AL 100</span></li>
-              <li><img src="assets/5_25nov_eliminar_b_eliminar100.png" alt="FontLab, 25 de noviembre: prueba de ELIM al 100" width="1878" height="861" decoding="async"><span class="cinta__pie">25 NOV · ELIM AL 100</span></li>
-              <li><img src="assets/5_25nov_eliminar_c_scroll100_estirado.png" alt="FontLab, 25 de noviembre: prueba de SCRL al 100" width="1878" height="861" decoding="async"><span class="cinta__pie">25 NOV · SCRL: ESTIRADO</span></li>
-              <li><img src="assets/5_25nov_eliminar_d_pq_kerning100_fallo.png" alt="FontLab, 25 de noviembre: fallo en los huecos de la p y la q" width="1878" height="861" decoding="async"><span class="cinta__pie">25 NOV · FALLO EN P Y Q</span></li>
-              <li><img src="assets/6_25nov_pq_arreglada_a_pq_kerning100.png" alt="FontLab, 25 de noviembre: la p y la q ya corregidas" width="1878" height="861" decoding="async"><span class="cinta__pie">25 NOV · P Y Q ARREGLADAS</span></li>
-              <li><img src="assets/7_actual_b_scroll100_achatado.png" alt="FontLab, versión actual: prueba de SCRL al 100" width="1878" height="861" decoding="async"><span class="cinta__pie">ACTUAL · SCRL: ACHATADO</span></li>
-              <li><img src="assets/7_actual_c_fragmentation100.png" alt="FontLab, versión actual: prueba de FRAG al 100" width="1878" height="861" decoding="async"><span class="cinta__pie">ACTUAL · FRAG AL 100</span></li>
-              <li><img src="assets/7_actual_d_kerning100.png" alt="FontLab, versión actual: prueba de KERN al 100" width="1878" height="861" decoding="async"><span class="cinta__pie">ACTUAL · KERN AL 100</span></li>
-              <li><img src="assets/7_actual_e_eliminar100.png" alt="FontLab, versión actual: prueba de ELIM al 100" width="1878" height="861" decoding="async"><span class="cinta__pie">ACTUAL · ELIM AL 100</span></li>
-              <li><img src="assets/7_actual_f_extremo_total100.png" alt="FontLab, versión actual: prueba con los ejes al extremo" width="1878" height="861" decoding="async"><span class="cinta__pie">ACTUAL · TODO AL EXTREMO</span></li>
-              <li aria-hidden="true" class="cinta__copia"><img src="assets/1_15nov_inicio_c_fragmentation100.png" alt="" width="1878" height="861" decoding="async"><span class="cinta__pie">15 NOV · FRAG AL 100</span></li>
-              <li aria-hidden="true" class="cinta__copia"><img src="assets/2_15nov_extremo_b_extremo.png" alt="" width="1878" height="861" decoding="async"><span class="cinta__pie">15 NOV · EJES AL EXTREMO</span></li>
-              <li aria-hidden="true" class="cinta__copia"><img src="assets/2_15nov_extremo_c_fragmentation100.png" alt="" width="1878" height="861" decoding="async"><span class="cinta__pie">15 NOV · FRAG AL 100</span></li>
-              <li aria-hidden="true" class="cinta__copia"><img src="assets/2_15nov_extremo_d_kerning100.png" alt="" width="1878" height="861" decoding="async"><span class="cinta__pie">15 NOV · KERN AL 100</span></li>
-              <li aria-hidden="true" class="cinta__copia"><img src="assets/2_15nov_extremo_e_extremo_kerning100.png" alt="" width="1878" height="861" decoding="async"><span class="cinta__pie">15 NOV · EXTREMO + KERN</span></li>
-              <li aria-hidden="true" class="cinta__copia"><img src="assets/3_19nov_antes_cierre_a_kerning100.png" alt="" width="1878" height="861" decoding="async"><span class="cinta__pie">19 NOV · KERN AL 100</span></li>
-              <li aria-hidden="true" class="cinta__copia"><img src="assets/5_25nov_eliminar_a_kerning100.png" alt="" width="1878" height="861" decoding="async"><span class="cinta__pie">25 NOV · KERN AL 100</span></li>
-              <li aria-hidden="true" class="cinta__copia"><img src="assets/5_25nov_eliminar_b_eliminar100.png" alt="" width="1878" height="861" decoding="async"><span class="cinta__pie">25 NOV · ELIM AL 100</span></li>
-              <li aria-hidden="true" class="cinta__copia"><img src="assets/5_25nov_eliminar_c_scroll100_estirado.png" alt="" width="1878" height="861" decoding="async"><span class="cinta__pie">25 NOV · SCRL: ESTIRADO</span></li>
-              <li aria-hidden="true" class="cinta__copia"><img src="assets/5_25nov_eliminar_d_pq_kerning100_fallo.png" alt="" width="1878" height="861" decoding="async"><span class="cinta__pie">25 NOV · FALLO EN P Y Q</span></li>
-              <li aria-hidden="true" class="cinta__copia"><img src="assets/6_25nov_pq_arreglada_a_pq_kerning100.png" alt="" width="1878" height="861" decoding="async"><span class="cinta__pie">25 NOV · P Y Q ARREGLADAS</span></li>
-              <li aria-hidden="true" class="cinta__copia"><img src="assets/7_actual_b_scroll100_achatado.png" alt="" width="1878" height="861" decoding="async"><span class="cinta__pie">ACTUAL · SCRL: ACHATADO</span></li>
-              <li aria-hidden="true" class="cinta__copia"><img src="assets/7_actual_c_fragmentation100.png" alt="" width="1878" height="861" decoding="async"><span class="cinta__pie">ACTUAL · FRAG AL 100</span></li>
-              <li aria-hidden="true" class="cinta__copia"><img src="assets/7_actual_d_kerning100.png" alt="" width="1878" height="861" decoding="async"><span class="cinta__pie">ACTUAL · KERN AL 100</span></li>
-              <li aria-hidden="true" class="cinta__copia"><img src="assets/7_actual_e_eliminar100.png" alt="" width="1878" height="861" decoding="async"><span class="cinta__pie">ACTUAL · ELIM AL 100</span></li>
-              <li aria-hidden="true" class="cinta__copia"><img src="assets/7_actual_f_extremo_total100.png" alt="" width="1878" height="861" decoding="async"><span class="cinta__pie">ACTUAL · TODO AL EXTREMO</span></li>
-            </ul>
-          </div>
-          <ul class="process-list">
-            <li><strong>Bocetos</strong> de las cuatro formas de romperse.</li>
-            <li><strong>Cada letra se partió en <span class="keyword" style="--keyword-color: #D4F52E">tres franjas</span></strong>, primero a mano y después de forma automática en las 834.</li>
-            <li><strong>Al combinarlas, unas anulaban a otras</strong>: hubo que añadir dibujos hasta cubrir todas las mezclas.</li>
-            <li><strong>Borrar trazos del todo daba fallos</strong>, así que se buscó otra forma de conseguir el mismo efecto.</li>
-            <li><strong>Los huecos de la <span class="keyword" style="--keyword-color: #D4F52E">p y la q</span></strong> quedaban en blanco. Hicieron falta varias versiones hasta cerrarlos.</li>
-            <li><strong>La letra reaccionaba a cualquier movimiento</strong>: ahora solo cuando pasas <span class="keyword" style="--keyword-color: #D4F52E">más de 3 publicaciones de golpe</span>.</li>
-          </ul>
+          <p class="process-intro">Cada captura es una prueba en FontLab, con el eje que se probaba. Pulsa una para ampliarla.</p>
+          <ol class="hitos">
+            <li class="hito">
+              <div class="hito__cab"><span class="hito__fecha">PUNTO DE PARTIDA</span><strong class="hito__titulo">Parte de Archivo</strong></div>
+              <div class="hito__cuerpo">
+                <p>UN-BREAK Sans nace de Archivo, una tipografía de Omnibus-Type con licencia libre (<a href="https://openfontlicense.org" target="_blank" rel="noopener noreferrer">OFL</a>). Antes de dibujar hubo bocetos de las cuatro formas de romperse: SCRL, FRAG, KERN y ELIM.</p>
+              </div>
+            </li>
+            <li class="hito">
+              <div class="hito__cab"><span class="hito__fecha">FASE 1</span><strong class="hito__titulo">Partir cada letra</strong></div>
+              <div class="hito__cuerpo">
+                <p>Cada letra se partió en <span class="keyword" style="--keyword-color: #D4F52E">tres franjas</span>, primero a mano y después de forma automática en las 834. Estas son las primeras pruebas, con FRAG y KERN al 100 y con los ejes al extremo.</p>
+                <ul class="hito__capturas">
+                  <li><a href="assets/1_15nov_inicio_c_fragmentation100.png" target="_blank" rel="noopener"><img src="assets/1_15nov_inicio_c_fragmentation100.png" alt="FontLab: prueba de FRAG al 100" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">FRAG AL 100</span></a></li>
+                  <li><a href="assets/2_15nov_extremo_b_extremo.png" target="_blank" rel="noopener"><img src="assets/2_15nov_extremo_b_extremo.png" alt="FontLab: prueba con los ejes al extremo" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">EJES AL EXTREMO</span></a></li>
+                  <li><a href="assets/2_15nov_extremo_c_fragmentation100.png" target="_blank" rel="noopener"><img src="assets/2_15nov_extremo_c_fragmentation100.png" alt="FontLab: prueba de FRAG al 100" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">FRAG AL 100</span></a></li>
+                  <li><a href="assets/2_15nov_extremo_d_kerning100.png" target="_blank" rel="noopener"><img src="assets/2_15nov_extremo_d_kerning100.png" alt="FontLab: prueba de KERN al 100" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">KERN AL 100</span></a></li>
+                  <li><a href="assets/2_15nov_extremo_e_extremo_kerning100.png" target="_blank" rel="noopener"><img src="assets/2_15nov_extremo_e_extremo_kerning100.png" alt="FontLab: prueba de KERN al 100" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">EXTREMO + KERN</span></a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="hito">
+              <div class="hito__cab"><span class="hito__fecha">FASE 2</span><strong class="hito__titulo">Combinar los ejes</strong></div>
+              <div class="hito__cuerpo">
+                <p>Al combinarlos, unos anulaban a otros: hubo que añadir dibujos hasta cubrir todas las mezclas. De ahí los 16 másteres.</p>
+                <ul class="hito__capturas">
+                  <li><a href="assets/3_19nov_antes_cierre_a_kerning100.png" target="_blank" rel="noopener"><img src="assets/3_19nov_antes_cierre_a_kerning100.png" alt="FontLab: prueba de KERN al 100" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">KERN AL 100</span></a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="hito">
+              <div class="hito__cab"><span class="hito__fecha">FASE 3</span><strong class="hito__titulo">Borrar y cerrar huecos</strong></div>
+              <div class="hito__cuerpo">
+                <p>Borrar trazos del todo daba fallos, así que se buscó otra forma de conseguir el mismo efecto para ELIM.</p>
+                <p>Los huecos de la <span class="keyword" style="--keyword-color: #D4F52E">p y la q</span> quedaban en blanco. Hicieron falta varias versiones hasta cerrarlos: el fallo y su arreglo son las dos últimas capturas.</p>
+                <ul class="hito__capturas">
+                  <li><a href="assets/5_25nov_eliminar_a_kerning100.png" target="_blank" rel="noopener"><img src="assets/5_25nov_eliminar_a_kerning100.png" alt="FontLab: prueba de KERN al 100" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">KERN AL 100</span></a></li>
+                  <li><a href="assets/5_25nov_eliminar_b_eliminar100.png" target="_blank" rel="noopener"><img src="assets/5_25nov_eliminar_b_eliminar100.png" alt="FontLab: prueba de ELIM al 100" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">ELIM AL 100</span></a></li>
+                  <li><a href="assets/5_25nov_eliminar_c_scroll100_estirado.png" target="_blank" rel="noopener"><img src="assets/5_25nov_eliminar_c_scroll100_estirado.png" alt="FontLab: prueba de SCRL al 100" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">SCRL: ESTIRADO</span></a></li>
+                  <li><a href="assets/5_25nov_eliminar_d_pq_kerning100_fallo.png" target="_blank" rel="noopener"><img src="assets/5_25nov_eliminar_d_pq_kerning100_fallo.png" alt="FontLab: fallo en los huecos de la p y la q" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">FALLO EN P Y Q</span></a></li>
+                  <li><a href="assets/6_25nov_pq_arreglada_a_pq_kerning100.png" target="_blank" rel="noopener"><img src="assets/6_25nov_pq_arreglada_a_pq_kerning100.png" alt="FontLab: la p y la q ya corregidas" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">P Y Q ARREGLADAS</span></a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="hito">
+              <div class="hito__cab"><span class="hito__fecha">VERSIÓN ACTUAL</span><strong class="hito__titulo">Afinar</strong></div>
+              <div class="hito__cuerpo">
+                <p>La letra reaccionaba a cualquier movimiento: ahora SCRL solo se activa cuando pasas <span class="keyword" style="--keyword-color: #D4F52E">más de 3 publicaciones de golpe</span>.</p>
+                <ul class="hito__capturas">
+                  <li><a href="assets/7_actual_b_scroll100_achatado.png" target="_blank" rel="noopener"><img src="assets/7_actual_b_scroll100_achatado.png" alt="FontLab: prueba de SCRL al 100" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">SCRL: ACHATADO</span></a></li>
+                  <li><a href="assets/7_actual_c_fragmentation100.png" target="_blank" rel="noopener"><img src="assets/7_actual_c_fragmentation100.png" alt="FontLab: prueba de FRAG al 100" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">FRAG AL 100</span></a></li>
+                  <li><a href="assets/7_actual_d_kerning100.png" target="_blank" rel="noopener"><img src="assets/7_actual_d_kerning100.png" alt="FontLab: prueba de KERN al 100" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">KERN AL 100</span></a></li>
+                  <li><a href="assets/7_actual_e_eliminar100.png" target="_blank" rel="noopener"><img src="assets/7_actual_e_eliminar100.png" alt="FontLab: prueba de ELIM al 100" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">ELIM AL 100</span></a></li>
+                  <li><a href="assets/7_actual_f_extremo_total100.png" target="_blank" rel="noopener"><img src="assets/7_actual_f_extremo_total100.png" alt="FontLab: prueba con los ejes al extremo" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">TODO AL EXTREMO</span></a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="hito">
+              <div class="hito__cab"><span class="hito__fecha">RESULTADO</span><strong class="hito__titulo">Una fuente que se rompe</strong></div>
+              <div class="hito__cuerpo">
+                <p>834 glifos, 16 másteres, 4 ejes y 8 instancias. Puedes probarla en el lienzo de la izquierda y descargarla.</p>
+              </div>
+            </li>
+          </ol>
         </section>
 
         <section class="panel process process--extension page-right" aria-labelledby="extension-title">
           <div class="index">09 — PROCESO DE LA EXTENSIÓN</div>
           <h2 class="section-title" id="extension-title">PROCESO DE LA<br>EXTENSIÓN</h2>
-          <p class="process-intro">La fuente sabe romperse; la extensión decide <span class="keyword" style="--keyword-color: #D4F52E">cuándo y cuánto</span>. Cada eje está atado a un gesto: KERN al tiempo, SCRL a la velocidad, FRAG a los clics y ELIM a quedarte mirando. Primera versión el 8 de diciembre, con ajustes tras probarla el 10.</p>
+          <p class="process-intro">La fuente sabe romperse; la extensión decide <span class="keyword" style="--keyword-color: #D4F52E">cuándo y cuánto</span>. Cada eje está atado a un gesto: KERN al tiempo, SCRL a la velocidad, FRAG a los clics y ELIM a quedarte mirando.</p>
           <ul class="process-list">
             <li><strong>Primero, qué medir.</strong> Cuatro gestos que dicen algo de cómo consumes: el tiempo en la red, la velocidad del scroll, los clics y el tiempo mirando una publicación.</li>
             <li><strong>Todos los números en un solo sitio.</strong> Los umbrales (10 s, 3 publicaciones, 3 clics, 2–6 s, 10 minutos) están en un único archivo de ajustes para cambiarlos sin tocar el código. Hay un <span class="keyword" style="--keyword-color: #D4F52E">modo demostración</span> con pausa máxima de 1 minuto, para enseñarlo rápido.</li>
