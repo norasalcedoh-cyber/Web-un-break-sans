@@ -3027,3 +3027,5 @@ body :is(.fixed-meta, .fixed-meta a, .prototype-trigger, .signup-trigger, .proto
 .visor__img { display: block; max-width: calc(92vw - 1.6rem); max-height: 78vh; width: auto; height: auto; margin: 0 auto; border-radius: 8px; }
 .visor__pie { margin: 0.6rem 0 0; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.04em !important; }
 .visor__cerrar { position: absolute; top: 1rem; right: 1rem; width: 2rem; height: 2rem; border: 1px solid #1C1C1C; border-radius: 50%; background: #D2D2D2; color: #1C1C1C; font: inherit; cursor: inherit; }
+
+.sub-titulo { margin: 1.4rem 0 0.4rem; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.04em !important; }
