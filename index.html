@@ -276,26 +276,43 @@
         <section class="panel interventions page-left" aria-labelledby="interventions-title">
           <div class="index">06 — CÓMO SE ROMPE</div>
           <h2 class="section-title" id="interventions-title">CÓMO SE<br>ROMPE</h2>
+          <p class="process-intro">Mueve cada deslizador para ver cómo se rompe la letra con ese gesto.</p>
           <div class="experiments experiments--text">
             <article class="experiment">
               <span class="experiment-number">01</span>
               <h3>KERN</h3>
               <p>Tras 10 s en la misma red, las letras se van <span class="keyword" style="--keyword-color: #D4F52E">juntando hasta pegarse</span> (llega al máximo en 5 min).</p>
+              <div class="sim">
+                <p class="sim__muestra" aria-hidden="true">pq</p>
+                <label class="sim__control"><span>Tiempo de uso</span><output>0</output><input type="range" min="0" max="100" value="0" data-axis="KERN" aria-label="KERN: Tiempo de uso"></label>
+              </div>
             </article>
             <article class="experiment">
               <span class="experiment-number">02</span>
               <h3>SCRL</h3>
               <p>Si pasas más de 3 publicaciones de golpe, la letra se <span class="keyword" style="--keyword-color: #D4F52E">estira con la velocidad</span>.</p>
+              <div class="sim">
+                <p class="sim__muestra" aria-hidden="true">Ma</p>
+                <label class="sim__control"><span>Velocidad de scroll</span><output>0</output><input type="range" min="0" max="100" value="0" data-axis="SCRL" aria-label="SCRL: Velocidad de scroll"></label>
+              </div>
             </article>
             <article class="experiment">
               <span class="experiment-number">03</span>
               <h3>FRAG</h3>
               <p><span class="keyword" style="--keyword-color: #D4F52E">Cada clic</span> rompe un poco más la letra; con 3 clics se fragmenta del todo.</p>
+              <div class="sim">
+                <p class="sim__muestra" aria-hidden="true">Ne</p>
+                <label class="sim__control"><span>Interacciones (clics)</span><output>0</output><input type="range" min="0" max="100" value="0" data-axis="FRAG" aria-label="FRAG: Interacciones (clics)"></label>
+              </div>
             </article>
             <article class="experiment">
               <span class="experiment-number">04</span>
               <h3>ELIM</h3>
               <p>Si te quedas mirando una publicación entre 2 y 6 s, esa publicación empieza a <span class="keyword" style="--keyword-color: #D4F52E">borrarse</span>.</p>
+              <div class="sim">
+                <p class="sim__muestra" aria-hidden="true">Qo</p>
+                <label class="sim__control"><span>Permanencia</span><output>0</output><input type="range" min="0" max="100" value="0" data-axis="ELIM" aria-label="ELIM: Permanencia"></label>
+              </div>
             </article>
             <article class="experiment">
               <h3>COMBINADOS</h3>

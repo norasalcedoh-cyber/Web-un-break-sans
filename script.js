@@ -592,3 +592,17 @@ document.querySelectorAll(".hito__capturas a").forEach((enlace) => {
   });
 });
 visor.addEventListener("click", () => visor.close());
+
+// «Cómo se rompe»: cada eje tiene su propia simulación, con un deslizador que mueve solo ese eje.
+document.querySelectorAll(".sim").forEach((sim) => {
+  const input = sim.querySelector("input");
+  const valor = sim.querySelector("output");
+  const muestra = sim.querySelector(".sim__muestra");
+  const actualizar = () => {
+    muestra.style.fontVariationSettings = `"${input.dataset.axis}" ${input.value}`;
+    valor.value = input.value;
+    input.style.setProperty("--fill", input.value + "%");
+  };
+  input.addEventListener("input", actualizar);
+  actualizar();
+});

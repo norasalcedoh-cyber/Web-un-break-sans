@@ -3029,3 +3029,24 @@ body :is(.fixed-meta, .fixed-meta a, .prototype-trigger, .signup-trigger, .proto
 .visor__cerrar { position: absolute; top: 1rem; right: 1rem; width: 2rem; height: 2rem; border: 1px solid #1C1C1C; border-radius: 50%; background: #D2D2D2; color: #1C1C1C; font: inherit; cursor: inherit; }
 
 .sub-titulo { margin: 1.4rem 0 0.4rem; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.04em !important; }
+
+/* Simulación de cada eje */
+.sim { margin-top: 1.1rem; max-width: 30rem; }
+.sim__muestra { margin: 0 0 0.9rem; height: 1.15em; overflow: hidden; font-family: "UN-BREAK", sans-serif; font-size: clamp(4.5rem, 9vw, 6.5rem); line-height: 1.1; white-space: nowrap; }
+body .sim__muestra { letter-spacing: -0.08em !important; }
+.sim__control { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.35rem 0.6rem; font-size: 0.8125rem; font-weight: 600; }
+.sim__control output { font-variant-numeric: tabular-nums; }
+.sim__control input { grid-column: 1 / -1; width: 100%; height: 20px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: inherit; }
+.sim__control input::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, currentColor var(--fill, 0%), rgb(128 128 128 / 55%) var(--fill, 0%)); }
+.sim__control input::-moz-range-track { height: 2px; background: rgb(128 128 128 / 55%); }
+.sim__control input::-moz-range-progress { height: 2px; background: currentColor; }
+.sim__control input::-webkit-slider-thumb { width: 16px; height: 16px; margin-top: -7px; border: 2px solid currentColor; border-radius: 50%; background: #D4F52E; -webkit-appearance: none; appearance: none; }
+.sim__control input::-moz-range-thumb { width: 12px; height: 12px; border: 2px solid currentColor; border-radius: 50%; background: #D4F52E; }
+.sim__control input:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.story .panel .sim__muestra { margin: 0 0 0.9rem !important; height: 1.15em; overflow: hidden; font-family: "UN-BREAK", sans-serif !important; font-size: clamp(4.5rem, 9vw, 6.5rem) !important; font-weight: 400 !important; line-height: 1.1 !important; white-space: nowrap; letter-spacing: -0.08em !important; }
+/* KERN desplaza las letras hacia la izquierda: se deja margen para que no se recorte la asta de la «p» */
+.story .panel .sim__muestra { margin: 0 0 0.9rem -0.35em !important; padding: 0 0.35em !important; }
+/* La asta de la «p» sale por la izquierda con KERN alto: ni la tarjeta ni la muestra deben recortarla */
+.story .panel .experiments--text .experiment { overflow: visible !important; }
+.story .panel .sim__muestra { margin: 0 0 0.9rem !important; padding: 0 !important; overflow: visible !important; }
+.story .panel .sim:has(input[data-axis="KERN"]) .sim__muestra { margin-left: 0.2em !important; }
