@@ -3045,3 +3045,8 @@ body :is(.fixed-meta, .fixed-meta a, .prototype-trigger, .signup-trigger, .proto
 
 .signup-option__number, .signup-prev { font-size: 0.6875rem !important; }
 .signup-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+
+/* Proceso: leyendas de las capturas y texto de apoyo */
+.cinta__pie { display: block; margin-top: 0.45rem; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.04em !important; color: var(--black); white-space: nowrap; }
+.story .panel .process-intro { margin: 0 0 1rem; font-size: 0.85rem; line-height: 1.45 !important; letter-spacing: normal !important; }
+.story .process--extension .process-list { margin-bottom: 1rem; }
