@@ -3160,8 +3160,9 @@ body .sim__muestra { letter-spacing: -0.08em !important; }
   position: absolute; top: 50%; left: 50%; width: var(--w); aspect-ratio: var(--r);
   transform: translate(-50%, -50%) translateX(calc(var(--d) * (50cqw - var(--w) * 0.4))) scale(calc(1 - var(--a) * 0.2)) rotateY(calc(var(--d) * -22deg));
   filter: brightness(calc(1 - var(--a) * 0.15));
-  transition: transform 0.6s cubic-bezier(.77, 0, .18, 1), filter 0.6s;
+  transition: transform 0.6s cubic-bezier(.77, 0, .18, 1), filter 0.6s, opacity 0.6s;
 }
+.calle__fotos li.fuera { opacity: 0; pointer-events: none; }
 .calle__fotos.arrastrando li { transition: none; }
 .calle__fotos a { display: block; width: 100%; height: 100%; overflow: hidden; border-radius: clamp(0.75rem, 2vw, 1.25rem); }
 .calle__fotos a:focus-visible { outline: 2px solid var(--text); outline-offset: -5px; }

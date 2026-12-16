@@ -621,10 +621,11 @@ let reloj;
 function colocar(avance = 0) {
   const total = fotos.length;
   fotos.forEach((foto, n) => {
-    const d = ((((n - actual + avance + 1.5) % total) + total) % total) - 1.5;
-    foto.style.setProperty("--d", d);
+    const d = ((((n - actual + avance + total / 2) % total) + total) % total) - total / 2;
+    foto.style.setProperty("--d", Math.max(-1, Math.min(1, d)));
     foto.style.setProperty("--a", Math.min(Math.abs(d), 1));
-    foto.style.zIndex = Math.abs(d) < 0.5 ? 2 : 1;
+    foto.style.zIndex = Math.abs(d) < 0.5 ? 3 : Math.abs(d) < 1.5 ? 2 : 1;
+    foto.classList.toggle("fuera", Math.abs(d) >= 1.5);
     foto.dataset.pos = String(Math.round(d));
   });
 }
@@ -672,11 +673,12 @@ pista.addEventListener("click", (e) => {
 }, true);
 mostrarFoto(0);
 
-// Paso automático cada 3 segundos, también en el móvil. Espera mientras se arrastra o se ve ampliada.
+// Paso automático cada 3 segundos, solo en el ordenador. Espera mientras se arrastra o se ve ampliada.
 function programar() {
   clearTimeout(reloj);
   reloj = setTimeout(() => {
-    if (!visor.open && inicioX === null) mostrarFoto(actual + 1);
+    // En móvil (o pantalla táctil) no pasan solas: las mueve el dedo.
+    if (!visor.open && inicioX === null && !window.matchMedia("(pointer: coarse), (max-width: 680px)").matches) mostrarFoto(actual + 1);
     else programar();
   }, 3000);
 }
