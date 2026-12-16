@@ -3,7 +3,8 @@
    Cuando copies un archivo en la carpeta img/, escribe aquí su nombre.
    Ejemplo: const MEDIOS = ["instagram-phone.mp4", "instagram-desktop.mp4"];
    Mientras no esté en la lista, se ve un hueco gris y no se pide nada (sin errores 404). */
-const MEDIOS = [];
+const MEDIOS = ["instagram-desktop.mp4", "tiktok-desktop.mp4", "x-desktop.mp4", "facebook-desktop.mp4", "youtube-desktop.mp4",
+  "instagram-phone.mp4", "tiktok-phone.mp4", "facebook-phone.mp4", "youtube-phone.mp4"];
 document.querySelectorAll("[data-src]").forEach((medio) => {
   const nombre = medio.dataset.src.split("/").pop();
   if (!MEDIOS.includes(nombre)) return;

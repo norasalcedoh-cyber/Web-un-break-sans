@@ -3050,3 +3050,103 @@ body .sim__muestra { letter-spacing: -0.08em !important; }
 .story .panel .experiments--text .experiment { overflow: visible !important; }
 .story .panel .sim__muestra { margin: 0 0 0.9rem !important; padding: 0 !important; overflow: visible !important; }
 .story .panel .sim:has(input[data-axis="KERN"]) .sim__muestra { margin-left: 0.2em !important; }
+
+/* Portátil con la proporción de las grabaciones (≈ 2,2:1), sin franjas negras */
+.demo-laptop__lid { aspect-ratio: auto; }
+.demo-laptop__screen { height: auto; aspect-ratio: 1916 / 866; }
+.demo-laptop__screen video { object-fit: cover; }
+.demo-laptop,
+.prototype-view .demo-laptop { width: min(92%, 52rem, calc((100vh - 17rem) * 2)); }
+
+/* Móvil: marco metálico, isla y pantalla alargada (9:19). El vídeo (9:16) va entero entre
+   la barra de estado y la barra del navegador, sin recortes ni deformaciones. */
+.prototype-view .demo-phone {
+  --pw: clamp(9rem, calc((100vh - 17rem) / 2.12), 19rem);
+  width: var(--pw);
+  min-width: 0;
+  aspect-ratio: auto;
+  padding: calc(var(--pw) * 0.018);
+  border-radius: calc(var(--pw) * 0.18);
+}
+.prototype-view .demo-phone__screen {
+  box-sizing: content-box;
+  width: auto;
+  height: auto;
+  aspect-ratio: 9 / 19;
+  border: calc(var(--pw) * 0.025) solid #0B0C0E;
+  border-radius: calc(var(--pw) * 0.16);
+  background-color: #0B0C0E;
+  box-shadow: none;
+}
+.prototype-view .demo-phone__screen .media { --fondo: #FFFFFF; --tinta: #1C1C1C; --pildora: #EDEDED; background: var(--fondo); }
+.prototype-view .demo-phone__screen .media[data-app="facebook"] { --fondo: #242424; --tinta: #FFFFFF; --pildora: #3A3B3C; }
+.prototype-view .demo-phone__screen .media[data-app="tiktok"] { --fondo: #010101; --tinta: #FFFFFF; --pildora: #262626; }
+.prototype-view .demo-phone__screen .media video {
+  inset: auto;
+  top: calc(var(--pw) * 0.14);
+  left: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+}
+.prototype-view .demo-phone__screen .media::before {
+  content: "9:41";
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--pw) * 0.14);
+  padding-left: 9%;
+  display: flex;
+  align-items: center;
+  color: var(--tinta);
+  font-size: calc(var(--pw) * 0.045);
+  font-weight: 700;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 62 14' fill='%231C1C1C'%3E%3Cpath d='M0 10h3v4H0zM5 7h3v7H5zM10 4h3v10h-3zM15 1h3v13h-3z'/%3E%3Cpath d='M30 14l-8-9c5-5 11-5 16 0z'/%3E%3Crect x='42' y='2' width='17' height='10' rx='2'/%3E%3Cpath d='M60 5h2v4h-2z'/%3E%3C/svg%3E") right 8% center / auto calc(var(--pw) * 0.036) no-repeat;
+}
+.prototype-view .demo-phone__screen .media[data-app="facebook"]::before,
+.prototype-view .demo-phone__screen .media[data-app="tiktok"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 62 14' fill='%23ffffff'%3E%3Cpath d='M0 10h3v4H0zM5 7h3v7H5zM10 4h3v10h-3zM15 1h3v13h-3z'/%3E%3Cpath d='M30 14l-8-9c5-5 11-5 16 0z'/%3E%3Crect x='42' y='2' width='17' height='10' rx='2'/%3E%3Cpath d='M60 5h2v4h-2z'/%3E%3C/svg%3E"); }
+.prototype-view .demo-phone__screen .media::after {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: calc(var(--pw) * 0.058);
+  padding: calc(var(--pw) * 0.014) 0;
+  border-radius: 999px;
+  background: var(--pildora);
+  color: var(--tinta);
+  font-size: calc(var(--pw) * 0.042);
+  text-align: center;
+}
+.prototype-view .demo-phone__screen .media[data-app="instagram"]::after { content: "instagram.com"; }
+.prototype-view .demo-phone__screen .media[data-app="tiktok"]::after { content: "tiktok.com"; }
+.prototype-view .demo-phone__screen .media[data-app="x"]::after { content: "x.com"; }
+.prototype-view .demo-phone__screen .media[data-app="facebook"]::after { content: "facebook.com"; }
+.prototype-view .demo-phone__screen .media[data-app="youtube"]::after { content: "youtube.com"; }
+.prototype-view .demo-phone__island {
+  top: calc(var(--pw) * 0.066);
+  width: 28%;
+  height: calc(var(--pw) * 0.082);
+  background: #0B0C0E;
+  box-shadow: none;
+}
+.prototype-view .demo-phone__home { bottom: calc(var(--pw) * 0.045); width: 34%; height: 3px; background: rgb(128 128 128 / 80%); }
+/* Botones laterales */
+.prototype-view .demo-phone::before,
+.prototype-view .demo-phone::after { content: ""; position: absolute; width: 3px; border-radius: 2px; background: #858990; }
+.prototype-view .demo-phone::before {
+  left: -5px;
+  top: 18%;
+  height: 7%;
+  box-shadow: 0 calc(var(--pw) * 0.2) 0 #858990, 0 calc(var(--pw) * 0.4) 0 #858990;
+}
+.prototype-view .demo-phone::after { right: -5px; top: 28%; height: 13%; }
+@media (max-width: 680px) {
+  .prototype-view .demo-phone {
+    --pw: clamp(7.5rem, calc((100svh - var(--identity-height) - 13rem) / 2.12), min(58cqi, 15rem));
+    width: var(--pw);
+    padding: calc(var(--pw) * 0.018);
+    border-radius: calc(var(--pw) * 0.18);
+  }
+  .prototype-view .demo-phone__screen { border-radius: calc(var(--pw) * 0.16); }
+  .prototype-view .demo-phone__island { top: calc(var(--pw) * 0.066); height: calc(var(--pw) * 0.082); }
+  .prototype-view .demo-phone__home { bottom: calc(var(--pw) * 0.045); height: 2px; }
+}
