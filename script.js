@@ -582,13 +582,13 @@ showApp("instagram");
 const visor = document.querySelector(".visor");
 const visorImg = visor.querySelector(".visor__img");
 const visorPie = visor.querySelector(".visor__pie");
-document.querySelectorAll(".hito__capturas a").forEach((enlace) => {
+document.querySelectorAll(".hito__capturas a, .calle__fotos a").forEach((enlace) => {
   enlace.addEventListener("click", (event) => {
     event.preventDefault();
     const miniatura = enlace.querySelector("img");
     visorImg.src = enlace.href;
     visorImg.alt = miniatura.alt;
-    visorPie.textContent = enlace.querySelector(".hito__pie").textContent;
+    visorPie.textContent = enlace.querySelector(".hito__pie, .calle__pie").textContent;
     visor.showModal();
   });
 });
@@ -607,3 +607,76 @@ document.querySelectorAll(".sim").forEach((sim) => {
   input.addEventListener("input", actualizar);
   actualizar();
 });
+
+// Carrusel de mockups. Pasan solas y además siguen al dedo.
+// La imagen del centro se amplía; las de los lados pasan al centro.
+const pista = document.querySelector(".calle__fotos");
+const fotos = [...pista.children];
+const puntos = document.querySelector(".calle__puntos");
+let actual = 0;
+let inicioX = null;
+let reloj;
+
+// avance: cuánto se ha arrastrado, en imágenes (0 = en reposo).
+function colocar(avance = 0) {
+  const total = fotos.length;
+  fotos.forEach((foto, n) => {
+    const d = ((((n - actual + avance + 1.5) % total) + total) % total) - 1.5;
+    foto.style.setProperty("--d", d);
+    foto.style.setProperty("--a", Math.min(Math.abs(d), 1));
+    foto.style.zIndex = Math.abs(d) < 0.5 ? 2 : 1;
+    foto.dataset.pos = String(Math.round(d));
+  });
+}
+function mostrarFoto(i) {
+  actual = (i + fotos.length) % fotos.length;
+  colocar();
+  programar();
+  [...puntos.children].forEach((punto, n) => punto.setAttribute("aria-current", String(n === actual)));
+}
+fotos.forEach((foto, n) => {
+  const punto = document.createElement("button");
+  punto.type = "button";
+  punto.setAttribute("aria-label", foto.textContent.trim());
+  punto.addEventListener("click", () => mostrarFoto(n));
+  puntos.append(punto);
+  foto.querySelector("a").addEventListener("focus", (e) => { if (e.target.matches(":focus-visible")) mostrarFoto(n); });
+});
+
+let avance = 0, arrastrado = false;
+pista.addEventListener("pointerdown", (e) => { inicioX = e.clientX; avance = 0; arrastrado = false; });
+pista.addEventListener("pointermove", (e) => {
+  if (inicioX === null) return;
+  const dx = e.clientX - inicioX;
+  if (!arrastrado && Math.abs(dx) < 8) return;
+  if (!arrastrado) { arrastrado = true; pista.setPointerCapture(e.pointerId); pista.classList.add("arrastrando"); }
+  avance = Math.max(-1, Math.min(1, dx / (pista.clientWidth * 0.5)));
+  colocar(avance);
+});
+function soltar() {
+  if (inicioX === null) return;
+  inicioX = null;
+  pista.classList.remove("arrastrando");
+  if (arrastrado) mostrarFoto(Math.abs(avance) > 0.2 ? actual - Math.sign(avance) : actual);
+}
+pista.addEventListener("pointerup", soltar);
+pista.addEventListener("pointercancel", soltar);
+pista.addEventListener("dragstart", (e) => e.preventDefault());
+pista.addEventListener("click", (e) => {
+  const foto = e.target.closest("li");
+  if (!arrastrado && foto && foto.dataset.pos === "0") return;
+  e.preventDefault();
+  e.stopPropagation();
+  if (!arrastrado && foto) mostrarFoto(fotos.indexOf(foto));
+  arrastrado = false;
+}, true);
+mostrarFoto(0);
+
+// Paso automático cada 3 segundos, también en el móvil. Espera mientras se arrastra o se ve ampliada.
+function programar() {
+  clearTimeout(reloj);
+  reloj = setTimeout(() => {
+    if (!visor.open && inicioX === null) mostrarFoto(actual + 1);
+    else programar();
+  }, 3000);
+}
