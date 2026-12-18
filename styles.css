@@ -3339,3 +3339,6 @@ body .galeria-fila__titulo { letter-spacing: -0.05em !important; word-spacing: 0
     margin-top: 0.7rem;
   }
 }
+
+/* Móvil: aire entre el botón de descarga y «Usa la extensión en». */
+@media (max-width: 680px) { .story .panel.intro a.install-button { margin-bottom: 1.25rem; } }
