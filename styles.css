@@ -3342,3 +3342,8 @@ body .galeria-fila__titulo { letter-spacing: -0.05em !important; word-spacing: 0
 
 /* Móvil: aire entre el botón de descarga y «Usa la extensión en». */
 @media (max-width: 680px) { .story .panel.intro a.install-button { margin-bottom: 1.25rem; } }
+
+/* Recuperación sin columna de orden, y enlace al prototipo. */
+.story .panel .recovery-phases li { grid-template-columns: 1fr auto; }
+.story .panel .proto-link { display: inline; padding: 0; border: 0; border-bottom: 0.18em solid var(--lime); background: none; color: inherit; font: inherit; cursor: inherit; }
+.story .panel .proto-link:hover, .story .panel .proto-link:focus-visible { background: var(--lime); color: #1C1C1C; }

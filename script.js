@@ -749,3 +749,6 @@ if (galeriaFila && galeriaDialogo) {
     cuenta.textContent = String(actual + 1).padStart(2, "0") + " / " + fotosProceso.length;
   }, { passive: true });
 }
+
+// El enlace de «Proceso de la extensión» abre el prototipo de visualización.
+document.querySelector(".proto-link").addEventListener("click", () => document.querySelector(".prototype-trigger").click());
