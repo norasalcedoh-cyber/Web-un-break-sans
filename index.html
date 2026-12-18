@@ -22,16 +22,10 @@
     <meta name="twitter:title" content="UN-BREAK® — Interrumpir el scroll">
     <meta name="twitter:description" content="Una tipografía variable y una extensión de Chrome que se rompe según cómo navegas en redes sociales, y solo se repara con una pausa.">
     <meta name="twitter:image" content="https://norasalcedoh-cyber.github.io/Web-un-break-sans/assets/vista-previa.png">
-    <script>
-      try {
-        if (localStorage.getItem("unbreak-theme") === "dark") {
-          document.documentElement.dataset.theme = "dark";
-        }
-      } catch { /* The theme toggle also works without browser storage. */ }
-    </script>
+    <script src="language.js" defer></script>
     <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=es-en">
+    <script src="script.js?v=es-en" defer></script>
   </head>
   <body class="is-intro">
     <main class="home" id="inicio">
@@ -41,7 +35,7 @@
       <div class="header-actions">
         <button class="prototype-trigger" type="button" aria-expanded="false" aria-controls="prototype-view">PROTOTIPO<span class="prototype-trigger__long"> DE VISUALIZACIÓN</span></button>
         <button class="signup-trigger" type="button" aria-haspopup="dialog" aria-controls="signup-dialog">EMPIEZA AQUÍ</button>
-        <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Modo oscuro"><span class="theme-toggle__thumb" aria-hidden="true"></span></button>
+        <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Idioma: español. Cambiar a inglés"><span class="theme-toggle__thumb" aria-hidden="true">ES</span></button>
       </div>
 
       <section class="prototype-view" id="prototype-view" aria-label="Prototipo de visualización" aria-hidden="true" inert>
@@ -182,6 +176,80 @@
         <p class="visor__pie"></p>
       </dialog>
 
+      <dialog class="galeria-dialogo" id="galeria-proceso" aria-label="Galería del proceso">
+        <div class="galeria-dialogo__barra">
+          <span>GALERÍA DEL PROCESO</span>
+          <span class="galeria-dialogo__cuenta" aria-live="polite">01 / 16</span>
+          <button type="button" class="galeria-dialogo__cerrar" aria-label="Cerrar galería">✕</button>
+        </div>
+        <div class="galeria-dialogo__lista" tabindex="0">
+<figure class="galeria-dialogo__foto">
+            <img src="assets/1_15nov_inicio_c_fragmentation100.png" alt="FontLab: prueba de FRAG al 100" width="1878" height="861" loading="lazy" decoding="async">
+            <figcaption>01 · FASE 1 · FRAG AL 100</figcaption>
+          </figure>
+<figure class="galeria-dialogo__foto">
+            <img src="assets/2_15nov_extremo_b_extremo.png" alt="FontLab: prueba con los ejes al extremo" width="1878" height="861" loading="lazy" decoding="async">
+            <figcaption>02 · FASE 1 · EJES AL EXTREMO</figcaption>
+          </figure>
+<figure class="galeria-dialogo__foto">
+            <img src="assets/2_15nov_extremo_c_fragmentation100.png" alt="FontLab: prueba de FRAG al 100" width="1878" height="861" loading="lazy" decoding="async">
+            <figcaption>03 · FASE 1 · FRAG AL 100</figcaption>
+          </figure>
+<figure class="galeria-dialogo__foto">
+            <img src="assets/2_15nov_extremo_d_kerning100.png" alt="FontLab: prueba de KERN al 100" width="1878" height="861" loading="lazy" decoding="async">
+            <figcaption>04 · FASE 1 · KERN AL 100</figcaption>
+          </figure>
+<figure class="galeria-dialogo__foto">
+            <img src="assets/2_15nov_extremo_e_extremo_kerning100.png" alt="FontLab: prueba de KERN al 100" width="1878" height="861" loading="lazy" decoding="async">
+            <figcaption>05 · FASE 1 · EXTREMO + KERN</figcaption>
+          </figure>
+<figure class="galeria-dialogo__foto">
+            <img src="assets/3_19nov_antes_cierre_a_kerning100.png" alt="FontLab: prueba de KERN al 100" width="1878" height="861" loading="lazy" decoding="async">
+            <figcaption>06 · FASE 2 · KERN AL 100</figcaption>
+          </figure>
+<figure class="galeria-dialogo__foto">
+            <img src="assets/5_25nov_eliminar_a_kerning100.png" alt="FontLab: prueba de KERN al 100" width="1878" height="861" loading="lazy" decoding="async">
+            <figcaption>07 · FASE 3 · KERN AL 100</figcaption>
+          </figure>
+<figure class="galeria-dialogo__foto">
+            <img src="assets/5_25nov_eliminar_b_eliminar100.png" alt="FontLab: prueba de ELIM al 100" width="1878" height="861" loading="lazy" decoding="async">
+            <figcaption>08 · FASE 3 · ELIM AL 100</figcaption>
+          </figure>
+<figure class="galeria-dialogo__foto">
+            <img src="assets/5_25nov_eliminar_c_scroll100_estirado.png" alt="FontLab: prueba de SCRL al 100" width="1878" height="861" loading="lazy" decoding="async">
+            <figcaption>09 · FASE 3 · SCRL: ESTIRADO</figcaption>
+          </figure>
+<figure class="galeria-dialogo__foto">
+            <img src="assets/5_25nov_eliminar_d_pq_kerning100_fallo.png" alt="FontLab: fallo en los huecos de la p y la q" width="1878" height="861" loading="lazy" decoding="async">
+            <figcaption>10 · FASE 3 · FALLO EN P Y Q</figcaption>
+          </figure>
+<figure class="galeria-dialogo__foto">
+            <img src="assets/6_25nov_pq_arreglada_a_pq_kerning100.png" alt="FontLab: la p y la q ya corregidas" width="1878" height="861" loading="lazy" decoding="async">
+            <figcaption>11 · FASE 3 · P Y Q ARREGLADAS</figcaption>
+          </figure>
+<figure class="galeria-dialogo__foto">
+            <img src="assets/7_actual_b_scroll100_achatado.png" alt="FontLab: prueba de SCRL al 100" width="1878" height="861" loading="lazy" decoding="async">
+            <figcaption>12 · VERSIÓN ACTUAL · SCRL: ACHATADO</figcaption>
+          </figure>
+<figure class="galeria-dialogo__foto">
+            <img src="assets/7_actual_c_fragmentation100.png" alt="FontLab: prueba de FRAG al 100" width="1878" height="861" loading="lazy" decoding="async">
+            <figcaption>13 · VERSIÓN ACTUAL · FRAG AL 100</figcaption>
+          </figure>
+<figure class="galeria-dialogo__foto">
+            <img src="assets/7_actual_d_kerning100.png" alt="FontLab: prueba de KERN al 100" width="1878" height="861" loading="lazy" decoding="async">
+            <figcaption>14 · VERSIÓN ACTUAL · KERN AL 100</figcaption>
+          </figure>
+<figure class="galeria-dialogo__foto">
+            <img src="assets/7_actual_e_eliminar100.png" alt="FontLab: prueba de ELIM al 100" width="1878" height="861" loading="lazy" decoding="async">
+            <figcaption>15 · VERSIÓN ACTUAL · ELIM AL 100</figcaption>
+          </figure>
+<figure class="galeria-dialogo__foto">
+            <img src="assets/7_actual_f_extremo_total100.png" alt="FontLab: prueba con los ejes al extremo" width="1878" height="861" loading="lazy" decoding="async">
+            <figcaption>16 · VERSIÓN ACTUAL · TODO AL EXTREMO</figcaption>
+          </figure>
+        </div>
+      </dialog>
+
       <div class="story">
         <section class="panel intro page-right" aria-labelledby="intro-title">
           <div class="index">01 — INTRODUCCIÓN</div>
@@ -201,8 +269,8 @@
                 </span>
               </span>
             </div>
-            <p>UN-BREAK es una <span class="keyword" style="--keyword-color: #D4F52E">tipografía variable</span>. Una extensión para Chrome la aplica mientras navegas.</p>
-            <p>Cuanto más tiempo y más rápido consumes, más se deteriora la letra, hasta que cuesta leerla y <span class="keyword" style="--keyword-color: #D4F52E">toca parar</span>.</p>
+            <p><span class="keyword" style="--keyword-color: #D4F52E">Tipografía variable</span> que una extensión para Chrome aplica mientras navegas.</p>
+            <p>Cuanto más consumes, más se deteriora la letra, hasta que <span class="keyword" style="--keyword-color: #D4F52E">toca parar</span>.</p>
           </div>
         </section>
 
@@ -212,9 +280,8 @@
           <div class="problem-grid">
           <div class="section-copy">
             <p>Entras para ver una publicación. Deslizas. Aparece otra. Y otra.</p>
-            <p>Lo que parecía un momento se convierte en una <span class="keyword" style="--keyword-color: #D4F52E">navegación continua</span>, casi automática: las redes están hechas para que nunca llegues a un final.</p>
-            <p>A veces hay cansancio y, aun así, el dedo sigue. ¿En qué momento dejamos de <span class="keyword" style="--keyword-color: #D4F52E">elegir seguir</span>?</p>
-            <p>Una forma de salir es poner un poco de <span class="keyword" style="--keyword-color: #D4F52E">resistencia</span> en lo más invisible de la pantalla: <span class="keyword" style="--keyword-color: #D4F52E">la tipografía</span>.</p>
+            <p>El dedo sigue. ¿Cuándo dejamos de <span class="keyword" style="--keyword-color: #D4F52E">elegir seguir</span>?</p>
+            <p>Una salida: poner <span class="keyword" style="--keyword-color: #D4F52E">resistencia</span> en la tipografía.</p>
           </div>
           </div>
         </section>
@@ -222,30 +289,22 @@
         <section class="panel proposal page-right" aria-labelledby="concept-title">
           <div class="index">03 — CONCEPTO</div>
           <div class="proposal-copy">
-            <h2 class="section-title" id="concept-title">LA LETRA YA NO<br>ES TRANSPARENTE</h2>
+            <h2 class="section-title" id="concept-title">404 FOUND</h2>
             <div class="section-copy">
-              <p>Normalmente la letra no se nota: es la «copa de cristal» de Beatrice Warde, que solo deja ver el contenido. UN-BREAK hace lo contrario.</p>
-              <p>No bloquea publicaciones ni te manda avisos. Modifica la letra con la que lees: el texto <span class="keyword" style="--keyword-color: #D4F52E">se comprime, se estira, se rompe y desaparece</span>.</p>
-              <p><span class="keyword" style="--keyword-color: #D4F52E">404 found</span>: no es un fallo del sistema, es una interrupción que provoca tu forma de navegar.</p>
-              <p>El objetivo no es castigarte, sino abrir un <span class="keyword" style="--keyword-color: #D4F52E">espacio de reflexión</span> dentro de la propia navegación.</p>
+              <p>No bloquea ni avisa: la letra que lees <span class="keyword" style="--keyword-color: #D4F52E">se comprime, se estira, se rompe y desaparece</span>.</p>
+              <p><span class="keyword" style="--keyword-color: #D4F52E">Un 404</span> aparece por tu forma de navegar, no por un fallo.</p>
+              <p>UN-BREAK busca frenar el consumo descontrolado de redes sociales.</p>
               <p><strong>No se trata de impedir que sigas, sino de que te preguntes por qué sigues.</strong></p>
             </div>
-            <h3 class="sub-titulo">REFERENTES</h3>
-            <ul class="process-list">
-              <li><strong>Zuzana Licko y David Carson:</strong> la legibilidad es costumbre, y un texto difícil de leer también comunica.</li>
-              <li><strong>Beowolf y las fuentes variables:</strong> la letra como un sistema que responde a reglas, no como formas fijas.</li>
-              <li><strong>DOT, Penguin Pulse, Breakpoint y Variable:</strong> tipografía que habla de la atención o que pierde legibilidad con ejes variables.</li>
-              <li><strong>one sec y News Feed Eradicator</strong> bloquean, retrasan o eliminan contenido. Ninguna usa la tipografía ni responde poco a poco a cómo navegas. Ahí está <span class="keyword" style="--keyword-color: #D4F52E">UN-BREAK</span>.</li>
-            </ul>
-          </div>
+            </div>
         </section>
 
         <section class="panel typeface page-left" aria-labelledby="font-title">
           <div class="index">04 — LA FUENTE</div>
           <h2 class="section-title" id="font-title">UNA FUENTE<br>QUE RESPONDE</h2>
           <div class="section-copy">
-            <p>UN-BREAK Sans es una <span class="keyword" style="--keyword-color: #D4F52E">fuente variable</span>: la misma letra puede cambiar de forma poco a poco.</p>
-            <p>En reposo parece una letra normal y fácil de leer. Al romperse, <span class="keyword" style="--keyword-color: #D4F52E">cada parte se mueve por su cuenta</span>.</p>
+            <p>UN-BREAK Sans es una <span class="keyword" style="--keyword-color: #D4F52E">fuente variable</span>: la misma letra cambia de forma poco a poco.</p>
+            <p>En reposo se lee normal. Al romperse, <span class="keyword" style="--keyword-color: #D4F52E">cada parte se mueve por su cuenta</span>.</p>
           </div>
           <dl class="font-stats">
             <div><dt>glifos (letras y signos)</dt><dd>834</dd></div>
@@ -253,37 +312,37 @@
             <div><dt>instancias (estilos listos)</dt><dd>8</dd></div>
             <div><dt>ejes (formas de romperse)</dt><dd>4</dd></div>
           </dl>
-          <figure class="specimen">
-            <figcaption>EJES A 0</figcaption>
-            <p class="specimen__type" role="img" aria-label="Alfabeto y números en UN-BREAK Sans">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ<br>abcdefghijklmnñopqrstuvwxyz<br>0123456789</p>
-          </figure>
-          <figure class="specimen">
-            <figcaption>LOS 4 EJES AL 100 %</figcaption>
-            <p class="specimen__type specimen__type--broken" aria-hidden="true">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ<br>abcdefghijklmnñopqrstuvwxyz<br>0123456789</p>
-          </figure>
+          <div class="specimen-comparison">
+            <figure class="specimen">
+              <figcaption>EJES A 0</figcaption>
+              <p class="specimen__type" role="img" aria-label="Alfabeto y números en UN-BREAK Sans">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ<br>abcdefghijklmnñopqrstuvwxyz<br>0123456789</p>
+            </figure>
+            <figure class="specimen">
+              <figcaption>LOS 4 EJES AL 100 %</figcaption>
+              <p class="specimen__type specimen__type--broken" aria-hidden="true">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ<br>abcdefghijklmnñopqrstuvwxyz<br>0123456789</p>
+            </figure>
+          </div>
         </section>
 
         <section class="panel reaction page-right" aria-labelledby="function-title">
           <div class="index">05 — FUNCIONAMIENTO</div>
           <h2 class="section-title" id="function-title">TU COMPORTAMIENTO<br>ROMPE LA LETRA</h2>
           <div class="section-copy function-copy">
-            <p>UN-BREAK funciona como una extensión para Chrome sobre las <span class="keyword" style="--keyword-color: #D4F52E">versiones web</span> de las redes sociales.</p>
-            <p>Sustituye la tipografía de la plataforma por UN-BREAK Sans y mantiene los iconos.</p>
-            <p>Mientras navegas, se fija en cuatro cosas: <span class="keyword" style="--keyword-color: #D4F52E">cuánto tiempo llevas</span>, a qué <span class="keyword" style="--keyword-color: #D4F52E">velocidad</span> haces scroll, cuántos <span class="keyword" style="--keyword-color: #D4F52E">clics</span> haces y cuánto tiempo pasas <span class="keyword" style="--keyword-color: #D4F52E">sin moverte</span>.</p>
-            <p>Con eso va rompiendo la letra. Los cambios son progresivos, sin saltos: casi no los notas al principio.</p>
-            <p>Si cambias de red social o recargas la página, la letra sigue igual de rota. El desgaste es común a todas las plataformas.</p>
+            <p>Extensión para Chrome que actúa sobre las <span class="keyword" style="--keyword-color: #D4F52E">versiones web</span> de las redes.</p>
+            <p>Mide <span class="keyword" style="--keyword-color: #D4F52E">cuánto tiempo llevas</span>, tu <span class="keyword" style="--keyword-color: #D4F52E">velocidad</span> de scroll, tus <span class="keyword" style="--keyword-color: #D4F52E">clics</span> y cuánto pasas <span class="keyword" style="--keyword-color: #D4F52E">sin moverte</span>.</p>
+            <p>Cambiar de red o recargar no la repara: el desgaste es común.</p>
           </div>
         </section>
 
         <section class="panel interventions page-left" aria-labelledby="interventions-title">
           <div class="index">06 — CÓMO SE ROMPE</div>
           <h2 class="section-title" id="interventions-title">CÓMO SE<br>ROMPE</h2>
-          <p class="process-intro">Mueve cada deslizador para ver cómo se rompe la letra con ese gesto.</p>
+          <p class="process-intro">Mueve cada deslizador y mira cómo se rompe.</p>
           <div class="experiments experiments--text">
             <article class="experiment">
               <span class="experiment-number">01</span>
               <h3>KERN</h3>
-              <p>Tras 10 s en la misma red, las letras se van <span class="keyword" style="--keyword-color: #D4F52E">juntando hasta pegarse</span> (llega al máximo en 5 min).</p>
+              <p>Tras 10 s en una red, las letras <span class="keyword" style="--keyword-color: #D4F52E">se juntan hasta pegarse</span> (máximo a los 5 min).</p>
               <div class="sim">
                 <p class="sim__muestra" aria-hidden="true">pq</p>
                 <label class="sim__control"><span>Tiempo de uso</span><output>0</output><input type="range" min="0" max="100" value="0" data-axis="KERN" aria-label="KERN: Tiempo de uso"></label>
@@ -292,7 +351,7 @@
             <article class="experiment">
               <span class="experiment-number">02</span>
               <h3>SCRL</h3>
-              <p>Si pasas más de 3 publicaciones de golpe, la letra se <span class="keyword" style="--keyword-color: #D4F52E">estira con la velocidad</span>.</p>
+              <p>Más de 3 publicaciones de golpe: la letra <span class="keyword" style="--keyword-color: #D4F52E">se estira con la velocidad</span>.</p>
               <div class="sim">
                 <p class="sim__muestra" aria-hidden="true">Ma</p>
                 <label class="sim__control"><span>Velocidad de scroll</span><output>0</output><input type="range" min="0" max="100" value="0" data-axis="SCRL" aria-label="SCRL: Velocidad de scroll"></label>
@@ -301,7 +360,7 @@
             <article class="experiment">
               <span class="experiment-number">03</span>
               <h3>FRAG</h3>
-              <p><span class="keyword" style="--keyword-color: #D4F52E">Cada clic</span> rompe un poco más la letra; con 3 clics se fragmenta del todo.</p>
+              <p><span class="keyword" style="--keyword-color: #D4F52E">Cada clic</span> la rompe más; con 3 se fragmenta del todo.</p>
               <div class="sim">
                 <p class="sim__muestra" aria-hidden="true">Ne</p>
                 <label class="sim__control"><span>Interacciones (clics)</span><output>0</output><input type="range" min="0" max="100" value="0" data-axis="FRAG" aria-label="FRAG: Interacciones (clics)"></label>
@@ -310,30 +369,23 @@
             <article class="experiment">
               <span class="experiment-number">04</span>
               <h3>ELIM</h3>
-              <p>Si te quedas mirando una publicación entre 2 y 6 s, esa publicación empieza a <span class="keyword" style="--keyword-color: #D4F52E">borrarse</span>.</p>
+              <p>Si miras una publicación de 2 a 6 s, empieza a <span class="keyword" style="--keyword-color: #D4F52E">borrarse</span>.</p>
               <div class="sim">
                 <p class="sim__muestra" aria-hidden="true">Qo</p>
                 <label class="sim__control"><span>Permanencia</span><output>0</output><input type="range" min="0" max="100" value="0" data-axis="ELIM" aria-label="ELIM: Permanencia"></label>
               </div>
             </article>
-            <article class="experiment">
-              <h3>COMBINADOS</h3>
-              <p>Los cuatro actúan a la vez: hay tantas roturas como formas de navegar.</p>
-              <p class="specimen__type specimen__type--broken specimen__type--word" aria-hidden="true">UN-BREAK</p>
-            </article>
           </div>
           <p class="cierre-ejes"><strong>Cuando la letra ya no se puede leer, <span class="keyword" style="--keyword-color: #D4F52E">toca parar</span>.</strong></p>
-          <p class="tiempos-nota">Los tiempos son cortos para poder enseñarlo en pocos minutos. Son provisionales.</p>
         </section>
 
         <section class="panel recovery page-right" aria-labelledby="recovery-title">
           <div class="index">07 — CÓMO SE RECUPERA</div>
           <h2 class="section-title" id="recovery-title">ROMPERLA ES RÁPIDO.<br>REPARARLA, NO</h2>
           <div class="section-copy">
-            <p>Bajar el ritmo no basta. Para que la letra vuelva, tienes que <span class="keyword" style="--keyword-color: #D4F52E">salir de las redes</span>: cerrar la pestaña o el navegador, o cambiar a otra web.</p>
-            <p>Las ausencias de menos de 3 segundos no cuentan.</p>
-            <p>La pausa que necesitas depende de dos cosas: el eje que más se ha roto y el tiempo que llevas navegando con la letra alterada. Como máximo, <strong>10 minutos</strong> de pausa, tras <strong>20 minutos</strong> con la letra al máximo.</p>
-            <p>La letra se repara por partes:</p>
+            <p>Para repararla hay que <span class="keyword" style="--keyword-color: #D4F52E">salir de las redes</span>: cerrar la pestaña o cambiar de web.</p>
+            <p>La pausa va de segundos a <strong>10 minutos</strong>, según lo rota que esté la letra.</p>
+            <p>Se repara por partes:</p>
           </div>
           <ol class="recovery-phases">
             <li style="--from: 0%; --to: 40%"><strong>PRIMERO</strong><span>SCRL · proporción</span><span>0–40 % de la pausa</span></li>
@@ -342,138 +394,63 @@
             <li style="--from: 60%; --to: 100%"><strong>AL FINAL</strong><span>ELIM · lo borrado</span><span>60–100 % de la pausa</span></li>
           </ol>
           <div class="section-copy">
-            <p>Si vuelves antes de tiempo, la encontrarás <span class="keyword" style="--keyword-color: #D4F52E">solo reparada en parte</span>. Así se ve que el descanso no ha sido suficiente.</p>
+            <p>Si vuelves antes, <span class="keyword" style="--keyword-color: #D4F52E">solo se repara en parte</span>.</p>
           </div>
         </section>
 
-        <section class="panel calle page-left" aria-labelledby="street-title">
-          <div class="index">08 — EN LA CALLE</div>
-          <h2 class="section-title" id="street-title">UN-BREAK<br>EN LA CALLE</h2>
-          <p class="process-intro">UN-BREAK es una marca propia, ajena a las plataformas: una herramienta que actúa sobre ellas sin formar parte de ninguna.</p>
-          <ul class="calle__fotos">
-            <li style="--r: 1.5988"><a href="img/calle-carteles.jpg"><img src="img/calle-carteles.jpg" alt="Simulación de cuatro carteles de UN-BREAK en fila en la calle" loading="lazy"><span class="calle__pie">Serie de cuatro carteles</span></a></li>
-            <li style="--r: 0.8"><a href="img/calle-valla.jpg"><img src="img/calle-valla.jpg" alt="Simulación de dos carteles de UN-BREAK pegados en una valla" loading="lazy"><span class="calle__pie">Cartelería pegada</span></a></li>
-            <li style="--r: 0.6667"><a href="img/calle-marquesina.jpg"><img src="img/calle-marquesina.jpg" alt="Simulación de un cartel de UN-BREAK en una marquesina" loading="lazy"><span class="calle__pie">Marquesina</span></a></li>
-            <li style="--r: 1.7768"><a href="img/calle-tarjeta.jpg"><img src="img/calle-tarjeta.jpg" alt="Simulación de una mano sujetando una tarjeta translúcida de UN-BREAK" loading="lazy"><span class="calle__pie">Tarjeta translúcida</span></a></li>
-            <li style="--r: 0.8"><a href="img/calle-tarjetas.jpg"><img src="img/calle-tarjetas.jpg" alt="Simulación de dos montones de tarjetas de visita de UN-BREAK" loading="lazy"><span class="calle__pie">Tarjetas de visita</span></a></li>
-          </ul>
-          <div class="calle__puntos" role="group" aria-label="Elegir imagen"></div>
-        </section>
-
         <section class="panel process page-left" aria-labelledby="process-title">
-          <div class="index">09 — PROCESO DE LA TIPOGRAFÍA</div>
+          <div class="index">08 — PROCESO DE LA TIPOGRAFÍA</div>
           <h2 class="section-title" id="process-title">PROCESO DE LA<br>TIPOGRAFÍA</h2>
-          <p class="process-intro">Cada captura es una prueba en FontLab, con el eje que se probaba. Pulsa una para ampliarla.</p>
-          <ol class="hitos">
-            <li class="hito">
-              <div class="hito__cab"><span class="hito__fecha">PUNTO DE PARTIDA</span><strong class="hito__titulo">Parte de Archivo</strong></div>
-              <div class="hito__cuerpo">
-                <p>UN-BREAK Sans nace de Archivo Regular, una tipografía de Omnibus-Type con licencia libre (<a href="https://openfontlicense.org" target="_blank" rel="noopener noreferrer">OFL</a>). Antes de dibujar hubo bocetos en Illustrator de las cuatro formas de romperse: SCRL, FRAG, KERN y ELIM. Después, en FontLab 8, se trabajó con másteres: estados de una misma letra entre los que se calculan las formas intermedias.</p>
-              </div>
-            </li>
-            <li class="hito">
-              <div class="hito__cab"><span class="hito__fecha">FASE 1</span><strong class="hito__titulo">Partir cada letra</strong></div>
-              <div class="hito__cuerpo">
-                <p>Cada letra se partió en <span class="keyword" style="--keyword-color: #D4F52E">tres franjas</span>, primero a mano y después de forma automática en las 834. Estas son las primeras pruebas, con FRAG y KERN al 100 y con los ejes al extremo.</p>
-                <ul class="hito__capturas">
-                  <li><a href="assets/1_15nov_inicio_c_fragmentation100.png" target="_blank" rel="noopener"><img src="assets/1_15nov_inicio_c_fragmentation100.png" alt="FontLab: prueba de FRAG al 100" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">FRAG AL 100</span></a></li>
-                  <li><a href="assets/2_15nov_extremo_b_extremo.png" target="_blank" rel="noopener"><img src="assets/2_15nov_extremo_b_extremo.png" alt="FontLab: prueba con los ejes al extremo" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">EJES AL EXTREMO</span></a></li>
-                  <li><a href="assets/2_15nov_extremo_c_fragmentation100.png" target="_blank" rel="noopener"><img src="assets/2_15nov_extremo_c_fragmentation100.png" alt="FontLab: prueba de FRAG al 100" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">FRAG AL 100</span></a></li>
-                  <li><a href="assets/2_15nov_extremo_d_kerning100.png" target="_blank" rel="noopener"><img src="assets/2_15nov_extremo_d_kerning100.png" alt="FontLab: prueba de KERN al 100" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">KERN AL 100</span></a></li>
-                  <li><a href="assets/2_15nov_extremo_e_extremo_kerning100.png" target="_blank" rel="noopener"><img src="assets/2_15nov_extremo_e_extremo_kerning100.png" alt="FontLab: prueba de KERN al 100" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">EXTREMO + KERN</span></a></li>
-                </ul>
-              </div>
-            </li>
-            <li class="hito">
-              <div class="hito__cab"><span class="hito__fecha">FASE 2</span><strong class="hito__titulo">Combinar los ejes</strong></div>
-              <div class="hito__cuerpo">
-                <p>Cada eje funcionaba bien por separado, pero al activarlos a la vez unos compensaban a otros y la letra salía más legible de lo esperado. Hubo que ampliar los másteres hasta cubrir todas las mezclas: de ahí los 16, el estado base, cada eje al máximo y todas sus combinaciones.</p>
-                <ul class="hito__capturas">
-                  <li><a href="assets/3_19nov_antes_cierre_a_kerning100.png" target="_blank" rel="noopener"><img src="assets/3_19nov_antes_cierre_a_kerning100.png" alt="FontLab: prueba de KERN al 100" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">KERN AL 100</span></a></li>
-                </ul>
-              </div>
-            </li>
-            <li class="hito">
-              <div class="hito__cab"><span class="hito__fecha">FASE 3</span><strong class="hito__titulo">Borrar y cerrar huecos</strong></div>
-              <div class="hito__cuerpo">
-                <p>Borrar fragmentos directamente rompía la compatibilidad entre másteres y daba errores de interpolación. Para ELIM se buscó otra solución que lograra visualmente el mismo efecto sin tocar la estructura interna de las letras.</p>
-                <p>KERN también cierra las contraformas (los huecos interiores) de 223 glifos. En la <span class="keyword" style="--keyword-color: #D4F52E">p y la q</span>, las primeras versiones dejaban huecos y restos blancos por errores de interpolación. Hicieron falta varias versiones hasta cerrarlas del todo: el fallo y su arreglo son las dos últimas capturas.</p>
-                <ul class="hito__capturas">
-                  <li><a href="assets/5_25nov_eliminar_a_kerning100.png" target="_blank" rel="noopener"><img src="assets/5_25nov_eliminar_a_kerning100.png" alt="FontLab: prueba de KERN al 100" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">KERN AL 100</span></a></li>
-                  <li><a href="assets/5_25nov_eliminar_b_eliminar100.png" target="_blank" rel="noopener"><img src="assets/5_25nov_eliminar_b_eliminar100.png" alt="FontLab: prueba de ELIM al 100" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">ELIM AL 100</span></a></li>
-                  <li><a href="assets/5_25nov_eliminar_c_scroll100_estirado.png" target="_blank" rel="noopener"><img src="assets/5_25nov_eliminar_c_scroll100_estirado.png" alt="FontLab: prueba de SCRL al 100" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">SCRL: ESTIRADO</span></a></li>
-                  <li><a href="assets/5_25nov_eliminar_d_pq_kerning100_fallo.png" target="_blank" rel="noopener"><img src="assets/5_25nov_eliminar_d_pq_kerning100_fallo.png" alt="FontLab: fallo en los huecos de la p y la q" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">FALLO EN P Y Q</span></a></li>
-                  <li><a href="assets/6_25nov_pq_arreglada_a_pq_kerning100.png" target="_blank" rel="noopener"><img src="assets/6_25nov_pq_arreglada_a_pq_kerning100.png" alt="FontLab: la p y la q ya corregidas" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">P Y Q ARREGLADAS</span></a></li>
-                </ul>
-              </div>
-            </li>
-            <li class="hito">
-              <div class="hito__cab"><span class="hito__fecha">VERSIÓN ACTUAL</span><strong class="hito__titulo">Afinar</strong></div>
-              <div class="hito__cuerpo">
-                <p>La letra reaccionaba a cualquier movimiento: ahora SCRL solo se activa cuando pasas <span class="keyword" style="--keyword-color: #D4F52E">más de 3 publicaciones de golpe</span>.</p>
-                <ul class="hito__capturas">
-                  <li><a href="assets/7_actual_b_scroll100_achatado.png" target="_blank" rel="noopener"><img src="assets/7_actual_b_scroll100_achatado.png" alt="FontLab: prueba de SCRL al 100" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">SCRL: ACHATADO</span></a></li>
-                  <li><a href="assets/7_actual_c_fragmentation100.png" target="_blank" rel="noopener"><img src="assets/7_actual_c_fragmentation100.png" alt="FontLab: prueba de FRAG al 100" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">FRAG AL 100</span></a></li>
-                  <li><a href="assets/7_actual_d_kerning100.png" target="_blank" rel="noopener"><img src="assets/7_actual_d_kerning100.png" alt="FontLab: prueba de KERN al 100" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">KERN AL 100</span></a></li>
-                  <li><a href="assets/7_actual_e_eliminar100.png" target="_blank" rel="noopener"><img src="assets/7_actual_e_eliminar100.png" alt="FontLab: prueba de ELIM al 100" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">ELIM AL 100</span></a></li>
-                  <li><a href="assets/7_actual_f_extremo_total100.png" target="_blank" rel="noopener"><img src="assets/7_actual_f_extremo_total100.png" alt="FontLab: prueba con los ejes al extremo" width="1878" height="861" loading="lazy" decoding="async"><span class="hito__pie">TODO AL EXTREMO</span></a></li>
-                </ul>
-              </div>
-            </li>
-            <li class="hito">
-              <div class="hito__cab"><span class="hito__fecha">RESULTADO</span><strong class="hito__titulo">Una fuente que se rompe</strong></div>
-              <div class="hito__cuerpo">
-                <p>834 glifos, 16 másteres, 4 ejes y 8 instancias. Puedes probarla en el lienzo de la izquierda y descargarla.</p>
-              </div>
-            </li>
+          <button type="button" class="galeria-fila" aria-haspopup="dialog" aria-controls="galeria-proceso">
+            <span class="galeria-fila__titulo">GALERÍA DEL PROCESO</span>
+          </button>
+          <ol class="hitos-tabla">
+            <li><span class="hitos-tabla__num">01</span><span class="hitos-tabla__titulo">Base: Archivo Regular</span></li>
+            <li><span class="hitos-tabla__num">02</span><span class="hitos-tabla__titulo">Letras en tres franjas</span></li>
+            <li><span class="hitos-tabla__num">03</span><span class="hitos-tabla__titulo">Dieciséis másteres combinados</span></li>
+            <li><span class="hitos-tabla__num">04</span><span class="hitos-tabla__titulo">Borrado sin deformar letras</span></li>
+            <li><span class="hitos-tabla__num">05</span><span class="hitos-tabla__titulo">Scroll menos sensible</span></li>
+            <li><span class="hitos-tabla__num">06</span><span class="hitos-tabla__titulo">834 glifos, 4 ejes</span></li>
           </ol>
         </section>
 
         <section class="panel process process--extension page-right" aria-labelledby="extension-title">
-          <div class="index">10 — PROCESO DE LA EXTENSIÓN</div>
+          <div class="index">09 — PROCESO DE LA EXTENSIÓN</div>
           <h2 class="section-title" id="extension-title">PROCESO DE LA<br>EXTENSIÓN</h2>
-          <p class="process-intro">La fuente sabe romperse; la extensión decide <span class="keyword" style="--keyword-color: #D4F52E">cuándo y cuánto</span>. Cada eje está atado a un gesto: KERN al tiempo, SCRL a la velocidad, FRAG a los clics y ELIM a quedarte mirando. Los dos procesos fueron a la vez: los problemas de la extensión obligaron más de una vez a volver a FontLab y rehacer másteres.</p>
+          <p class="process-intro">La fuente sabe romperse; la extensión decide <span class="keyword" style="--keyword-color: #D4F52E">cuándo y cuánto</span>: KERN al tiempo, SCRL a la velocidad, FRAG a los clics, ELIM a quedarte mirando. Los dos procesos fueron a la vez.</p>
           <ul class="process-list">
-            <li><strong>Primero, qué medir.</strong> Cuatro gestos que dicen algo de cómo consumes: el tiempo en la red, la velocidad del scroll, los clics y el tiempo mirando una publicación.</li>
-            <li><strong>Todos los números en un solo sitio.</strong> Los umbrales (10 s, 3 publicaciones, 3 clics, 2–6 s, 10 minutos) están en un único archivo de ajustes para cambiarlos sin tocar el código. Hay un <span class="keyword" style="--keyword-color: #D4F52E">modo demostración</span> con pausa máxima de 1 minuto, para enseñarlo rápido.</li>
-            <li><strong>La letra se actualiza cada 100 milisegundos,</strong> acercándose poco a poco a su valor para que no haya saltos bruscos. La fuente va dentro de la extensión (Manifest V3) y sustituye la de cada red, conservando los iconos.</li>
-            <li><strong>Cada red define «publicación» a su manera.</strong> Hay una regla por plataforma, y es lo único que cambia entre ellas. También es lo primero que se rompe cuando una red cambia su código.</li>
-            <li><strong>El desgaste es común a las cinco redes.</strong> El estado se guarda en el propio navegador, así cambiar de red o recargar no lo pone a cero. El único permiso que pide es guardar datos en local: no se envía nada.</li>
-            <li><strong>Recuperar es más lento que romper.</strong> La pausa se calcula según el eje más roto y el tiempo navegado con la letra alterada, y devuelve los ejes por tramos.</li>
-            <li><strong>Un panel de diagnóstico</strong> enseñaba en tiempo real el valor de cada eje junto al dato que lo provoca (segundos, clics, velocidad), para comprobar que la letra respondía a lo que hacías y calibrar los números.</li>
-            <li><strong>Se probó y se corrigió.</strong> Un script comprueba que la cifra de la infografía coincide con la pausa que se aplica de verdad. Con el uso, <span class="keyword" style="--keyword-color: #D4F52E">FRAG pasó de 5 a 3 clics</span>, ELIM llega al máximo a los 6 s, un clic ya no reinicia el borrado y la infografía dejó de ser un ejemplo para ser un registro de tus pausas.</li>
-            <li><strong>Hubo que cuidar el rendimiento.</strong> La letra solo se reescribe cuando cambia, porque recalcular todo Instagram era costoso.</li>
+            <li><strong>Qué medir.</strong> Tiempo en la red, velocidad del scroll, clics y tiempo mirando una publicación.</li>
+            <li><strong>Todos los umbrales en un archivo de ajustes.</strong> Hay <span class="keyword" style="--keyword-color: #D4F52E">modo demostración</span>, con pausa máxima de 1 minuto.</li>
+            <li><strong>Se actualiza cada 100 ms.</strong> La fuente va dentro de la extensión y sustituye la de cada red.</li>
+            <li><strong>Cada red define «publicación» a su manera:</strong> una regla por plataforma.</li>
+            <li><strong>El desgaste es común a las cinco redes</strong> y se guarda en el navegador: no se envía nada.</li>
+            <li><strong>Recuperar es más lento que romper,</strong> y por tramos.</li>
+            <li><strong>Un panel de diagnóstico</strong> mostró cada eje y su causa, para calibrar.</li>
+            <li><strong>Se probó y se corrigió:</strong> <span class="keyword" style="--keyword-color: #D4F52E">FRAG pasó de 5 a 3 clics</span>, ELIM llega al máximo a los 6 s, y la infografía pasó de ejemplo a registro de tus pausas.</li>
+            
           </ul>
           <p class="process-intro">Puedes verla en acción en «Prototipo de visualización».</p>
         </section>
 
         <section class="panel process process--limits page-left" aria-labelledby="limits-title">
-          <div class="index">11 — LÍMITES Y SIGUIENTES PASOS</div>
+          <div class="index">10 — LÍMITES Y SIGUIENTES PASOS</div>
           <h2 class="section-title" id="limits-title">LÍMITES Y<br>SIGUIENTES PASOS</h2>
-          <h3 class="sub-titulo">LO QUE NO HACE TODAVÍA</h3>
-          <ul class="process-list">
-            <li><strong>Solo funciona en Chrome de ordenador.</strong> Las aplicaciones nativas del móvil no se pueden intervenir; la extensión trabaja sobre sus versiones web.</li>
-            <li><strong>Depende del código de cada red.</strong> Sus webs cambian a menudo, así que la extensión necesita mantenimiento.</li>
-            <li><strong>Los caracteres que no están en la fuente</strong> (emojis, algunos alfabetos) se ven con una fuente del sistema y no se transforman.</li>
-            <li><strong>No se ha medido su efecto.</strong> La hipótesis de que romper la letra reduzca el tiempo de uso no se ha podido confirmar sin un estudio con personas. Los umbrales salen de la observación propia y son <span class="keyword" style="--keyword-color: #D4F52E">provisionales</span>.</li>
-          </ul>
-          <h3 class="sub-titulo">HACIA DÓNDE VA</h3>
-          <ul class="process-list">
-            <li><strong>Probarlo con personas durante varias semanas</strong> y comparar su tiempo de uso con un periodo sin la extensión.</li>
-            <li><strong>Llevarlo al móvil,</strong> donde se concentra el consumo, por ejemplo con los servicios de accesibilidad.</li>
-            <li><strong>Ampliar la fuente</strong> con más alfabetos y una versión serif, y aplicar la idea a lectores de noticias, correo o plataformas de vídeo.</li>
-            <li><strong>Una pregunta abierta:</strong> si una tipografía puede diseñarse para expulsar al usuario, también puede diseñarse para retenerlo. ¿Quién controla esos parámetros y con qué fin?</li>
-          </ul>
+          <ol class="hitos-tabla">
+            <li><span class="hitos-tabla__num">01</span><span class="hitos-tabla__titulo">Solo Chrome de escritorio</span></li>
+            <li><span class="hitos-tabla__num">02</span><span class="hitos-tabla__titulo">Cada red exige mantenimiento</span></li>
+            <li><span class="hitos-tabla__num">03</span><span class="hitos-tabla__titulo">Emojis y otros alfabetos usan la fuente del sistema</span></li>
+            <li><span class="hitos-tabla__num">04</span><span class="hitos-tabla__titulo">Efecto sin medir y umbrales provisionales</span></li>
+            <li><span class="hitos-tabla__num">05</span><span class="hitos-tabla__titulo">Comparar el tiempo de uso durante varias semanas con participantes</span></li>
+            <li><span class="hitos-tabla__num">06</span><span class="hitos-tabla__titulo">Llevar la extensión al móvil</span></li>
+            <li><span class="hitos-tabla__num">07</span><span class="hitos-tabla__titulo">Añadir alfabetos y una versión serif</span></li>
+            <li><span class="hitos-tabla__num">08</span><span class="hitos-tabla__titulo">¿Quién decide cuándo la letra te invita a seguir o a parar?</span></li>
+          </ol>
         </section>
 
         <section class="panel closing page-right" aria-labelledby="closing-title">
-          <div class="index">12 — CIERRE E INSTALACIÓN</div>
+          <div class="index">11 — CIERRE E INSTALACIÓN</div>
           <h2 class="section-title" id="closing-title">ROMPE EL SCROLL</h2>
-          <p class="closing-copy"><em>La próxima vez que abras una red social, fíjate en cómo lees.</em></p>
           <div class="closing-details">
-            <p>UN-BREAK convierte la letra de cada día en una forma de cuestionar tus <span class="keyword" style="--keyword-color: #D4F52E">hábitos</span>.</p>
-            <p>No decide cuándo debes parar.</p>
-            <p>Te invita a darte cuenta de que <span class="keyword" style="--keyword-color: #D4F52E">puedes hacerlo</span>.</p>
             <a class="install-button" href="https://github.com/norasalcedoh-cyber/un-break-sans-extension-tipo/raw/main/un-break-extension.zip">DESCARGAR EXTENSIÓN</a>
             <div class="demo-instructions" id="info-extension">
               <h3>CÓMO INSTALARLA</h3>
@@ -486,9 +463,9 @@
               <p>No hace falta cuenta: todo se queda en tu navegador.</p>
               <h3>QUÉ NO HACE</h3>
               <ul>
-                <li>No bloquea las redes ni te manda avisos.</li>
+                <li>No bloquea las redes ni avisa.</li>
                 <li>No recoge datos ni los envía a nadie.</li>
-                <li>No cambia fotos ni vídeos: solo la letra.</li>
+                
                 <li>Solo funciona en Chrome de ordenador, no en las apps del móvil.</li>
               </ul>
             </div>
@@ -526,6 +503,16 @@
           <label class="type-control"><span>KERN</span><input type="range" min="0" max="100" value="0" data-axis="KERN"><output>0</output></label>
           <label class="type-control"><span>ELIM</span><input type="range" min="0" max="100" value="0" data-axis="ELIM"><output>0</output></label>
         </fieldset>
+        <div class="identity__galeria" aria-label="Mockups de UN-BREAK" aria-hidden="true" inert>
+          <ul class="calle__fotos">
+            <li style="--r: 1.5988; --fx: 50%"><a href="img/calle-carteles.jpg"><img src="img/calle-carteles.jpg" alt="Simulación de cuatro carteles de UN-BREAK en fila en la calle" loading="lazy"><span class="calle__pie">Serie de cuatro carteles</span></a></li>
+            <li style="--r: 0.8; --fy: 50%; --my: 62%"><a href="img/calle-valla.jpg"><img src="img/calle-valla.jpg" alt="Simulación de dos carteles de UN-BREAK pegados en una valla" loading="lazy"><span class="calle__pie">Cartelería pegada</span></a></li>
+            <li style="--r: 0.6667; --fy: 30%; --my: 38%"><a href="img/calle-marquesina.jpg"><img src="img/calle-marquesina.jpg" alt="Simulación de un cartel de UN-BREAK en una marquesina" loading="lazy"><span class="calle__pie">Marquesina</span></a></li>
+            <li style="--r: 1.7768; --fx: 48%"><a href="img/calle-tarjeta.jpg"><img src="img/calle-tarjeta.jpg" alt="Simulación de una mano sujetando una tarjeta translúcida de UN-BREAK" loading="lazy"><span class="calle__pie">Tarjeta translúcida</span></a></li>
+            <li style="--r: 0.8"><a href="img/calle-tarjetas.jpg"><img src="img/calle-tarjetas.jpg" alt="Simulación de dos montones de tarjetas de visita de UN-BREAK" loading="lazy"><span class="calle__pie">Tarjetas de visita</span></a></li>
+          </ul>
+          <div class="calle__puntos" role="group" aria-label="Elegir imagen"></div>
+        </div>
       </aside>
 
       <button class="axis-symbol" type="button" aria-label="Mostrar la información" aria-expanded="false">

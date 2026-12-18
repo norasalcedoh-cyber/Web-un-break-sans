@@ -16,19 +16,6 @@ document.querySelectorAll("[data-src]").forEach((medio) => {
   if (medio.tagName === "VIDEO") { medio.controls = true; medio.play().catch(() => {}); }
 });
 
-const themeToggle = document.querySelector(".theme-toggle");
-function updateThemeButton() {
-  const isDark = document.documentElement.dataset.theme === "dark";
-  themeToggle.setAttribute("aria-checked", String(isDark));
-}
-themeToggle.addEventListener("click", () => {
-  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = theme;
-  try { localStorage.setItem("unbreak-theme", theme); } catch { /* Storage is optional. */ }
-  updateThemeButton();
-});
-updateThemeButton();
-
 const panels = [...document.querySelectorAll(".panel")];
 const nextButton = document.querySelector(".axis-symbol");
 const topMeta = document.querySelector(".fixed-meta");
@@ -64,7 +51,7 @@ function renderInk(now) {
   let hasRunningAnimation = false;
   inkAnimations.forEach((animation, element) => {
     if (!Number.isFinite(animation.start)) return;
-    const progress = Math.max(0, Math.min(1, (now - animation.start) / 1400));
+    const progress = Math.max(0, Math.min(1, (now - animation.start) / animation.duration));
     // Smooth start and finish, with most of the definition in the middle.
     const remaining = 1 - progress * progress * (3 - 2 * progress);
     animation.blur.setAttribute("stdDeviation", (animation.size * 0.095 * remaining).toFixed(3));
@@ -79,7 +66,7 @@ function renderInk(now) {
   if (hasRunningAnimation) inkFrame = requestAnimationFrame(renderInk);
 }
 
-function prepareInk(element) {
+function prepareInk(element, duration = 1400) {
   const filter = document.createElementNS(inkNS, "filter");
   const id = "ink-reveal-" + inkSequence++;
   filter.setAttribute("id", id);
@@ -99,6 +86,7 @@ function prepareInk(element) {
     warp: filter.querySelector("feDisplacementMap"),
     contrast: filter.querySelector("feColorMatrix"),
     size: parseFloat(getComputedStyle(element).fontSize),
+    duration,
     start: Infinity,
   };
   inkAnimations.set(element, animation);
@@ -342,7 +330,7 @@ const signupStepLabel = signupDialog.querySelector(".signup-step-label");
 function showSignupStep(name) {
   signupSteps.forEach((step) => { step.hidden = step.dataset.step !== name; });
   const isApps = name === "apps";
-  signupStepLabel.textContent = isApps ? "PASO 2 / 2 — ELIGE UNA APP" : "PASO 1 / 2 — INSTALACIÓN";
+  signupStepLabel.textContent = translate(isApps ? "PASO 2 / 2 — ELIGE UNA APP" : "PASO 1 / 2 — INSTALACIÓN");
   signupDialog.setAttribute("aria-labelledby", isApps ? "signup-apps-title" : "signup-title");
 }
 signupTrigger.addEventListener("click", () => {
@@ -372,11 +360,19 @@ const story = document.querySelector(".story");
 
 // El lado negro es un lienzo: la flecha del centro muestra (o esconde) la información del lado blanco.
 function setRevealed(revealed) {
+  // Con la pantalla dividida, los mockups sustituyen al título y los parámetros; en el lienzo vuelven.
+  const galeria = document.querySelector(".identity__galeria");
+  galeria.inert = !revealed;
+  galeria.setAttribute("aria-hidden", String(!revealed));
+  document.querySelectorAll(".identity .logo-stage, .identity .type-controls").forEach((zona) => {
+    zona.inert = revealed;
+    zona.setAttribute("aria-hidden", String(revealed));
+  });
   document.body.classList.toggle("is-intro", !revealed);
   story.inert = !revealed;
   story.setAttribute("aria-hidden", String(!revealed));
   nextButton.setAttribute("aria-expanded", String(revealed));
-  nextButton.setAttribute("aria-label", revealed ? "Volver al lienzo" : "Mostrar la información");
+  nextButton.setAttribute("aria-label", translate(revealed ? "Volver al lienzo" : "Mostrar la información"));
 }
 nextButton.addEventListener("click", () => {
   setRevealed(document.body.classList.contains("is-intro"));
@@ -486,17 +482,27 @@ function movePlatform() {
   platformWords[platformIndex].classList.add("is-leaving");
   platformIndex += 1;
   platformWords[platformIndex].classList.remove("is-leaving");
+  revealPlatform();
   placePlatform();
   platformTimer = setTimeout(() => {
-    settlePlatform();
     platformTimer = setTimeout(movePlatform, PLATFORM_HOLD);
   }, PLATFORM_MOVE);
+}
+
+function revealPlatform() {
+  const word = platformWords[platformIndex];
+  const previous = inkAnimations.get(word);
+  if (previous) finishInk(word, previous);
+  prepareInk(word, PLATFORM_HOLD);
+  inkAnimations.get(word).start = performance.now();
+  if (!inkFrame) inkFrame = requestAnimationFrame(renderInk);
 }
 
 function runPlatformRotator() {
   clearTimeout(platformTimer);
   settlePlatform();
   if (document.hidden || reducedMotion.matches) return;
+  revealPlatform();
   platformTimer = setTimeout(movePlatform, PLATFORM_HOLD);
 }
 
@@ -622,10 +628,17 @@ function colocar(avance = 0) {
   const total = fotos.length;
   fotos.forEach((foto, n) => {
     const d = ((((n - actual + avance + total / 2) % total) + total) % total) - total / 2;
-    foto.style.setProperty("--d", Math.max(-1, Math.min(1, d)));
-    foto.style.setProperty("--a", Math.min(Math.abs(d), 1));
-    foto.style.zIndex = Math.abs(d) < 0.5 ? 3 : Math.abs(d) < 1.5 ? 2 : 1;
-    foto.classList.toggle("fuera", Math.abs(d) >= 1.5);
+    // Si una imagen da la vuelta de un extremo al otro, salta sin animación (fuera de la vista).
+    const antes = Number(foto.dataset.d ?? d);
+    if (Math.abs(d - antes) > total / 2) {
+      foto.classList.add("salto");
+      foto.style.setProperty("--d", d);
+      void foto.offsetWidth;
+      foto.classList.remove("salto");
+    } else {
+      foto.style.setProperty("--d", d);
+    }
+    foto.dataset.d = String(d);
     foto.dataset.pos = String(Math.round(d));
   });
 }
@@ -651,14 +664,14 @@ pista.addEventListener("pointermove", (e) => {
   const dx = e.clientX - inicioX;
   if (!arrastrado && Math.abs(dx) < 8) return;
   if (!arrastrado) { arrastrado = true; pista.setPointerCapture(e.pointerId); pista.classList.add("arrastrando"); }
-  avance = Math.max(-1, Math.min(1, dx / (pista.clientWidth * 0.5)));
+  avance = Math.max(-1, Math.min(1, -dx / pista.clientWidth));
   colocar(avance);
 });
 function soltar() {
   if (inicioX === null) return;
   inicioX = null;
   pista.classList.remove("arrastrando");
-  if (arrastrado) mostrarFoto(Math.abs(avance) > 0.2 ? actual - Math.sign(avance) : actual);
+  if (arrastrado) mostrarFoto(Math.abs(avance) > 0.15 ? actual + Math.sign(avance) : actual);
 }
 pista.addEventListener("pointerup", soltar);
 pista.addEventListener("pointercancel", soltar);
@@ -673,12 +686,66 @@ pista.addEventListener("click", (e) => {
 }, true);
 mostrarFoto(0);
 
-// Paso automático cada 3 segundos, solo en el ordenador. Espera mientras se arrastra o se ve ampliada.
+// Avance automático en móvil y escritorio. Se pausa al arrastrar o ampliar una foto.
 function programar() {
   clearTimeout(reloj);
   reloj = setTimeout(() => {
-    // En móvil (o pantalla táctil) no pasan solas: las mueve el dedo.
-    if (!visor.open && inicioX === null && !window.matchMedia("(pointer: coarse), (max-width: 680px)").matches) mostrarFoto(actual + 1);
+    if (!visor.open && inicioX === null && !document.body.classList.contains("is-intro")) mostrarFoto(actual + 1);
     else programar();
   }, 3000);
+}
+
+// Galería del proceso: la fila se tiñe de lima y se abre un panel con todas las capturas.
+const galeriaFila = document.querySelector(".galeria-fila");
+const galeriaDialogo = document.getElementById("galeria-proceso");
+if (galeriaFila && galeriaDialogo) {
+  const lista = galeriaDialogo.querySelector(".galeria-dialogo__lista");
+  const cuenta = galeriaDialogo.querySelector(".galeria-dialogo__cuenta");
+  const fotosProceso = [...lista.children];
+  function ajustarOrigenGaleria() {
+    const caja = galeriaFila.getBoundingClientRect();
+    const panel = galeriaDialogo.getBoundingClientRect();
+    galeriaDialogo.style.setProperty("--arriba", (caja.top - panel.top) + "px");
+    galeriaDialogo.style.setProperty("--abajo", (panel.bottom - caja.bottom) + "px");
+    galeriaDialogo.style.setProperty("--izquierda", (caja.left - panel.left) + "px");
+    galeriaDialogo.style.setProperty("--derecha", (panel.right - caja.right) + "px");
+  }
+  galeriaFila.addEventListener("click", () => {
+    if (galeriaFila.classList.contains("activa")) return;
+    galeriaFila.classList.add("activa");
+    setTimeout(() => {
+      galeriaDialogo.showModal();
+      lista.scrollTop = 0;
+      ajustarOrigenGaleria();
+    }, reducedMotion.matches ? 0 : 250);
+  });
+  galeriaDialogo.addEventListener("close", () => galeriaFila.classList.remove("activa"));
+  let cerrando = false;
+  async function cerrarGaleria() {
+    if (cerrando || !galeriaDialogo.open) return;
+    cerrando = true;
+    ajustarOrigenGaleria();
+    galeriaDialogo.classList.add("cerrando");
+    const apertura = galeriaDialogo.getAnimations().find(a => a.animationName === "abrir-galeria");
+    if (apertura && apertura.currentTime > 0 && !reducedMotion.matches) {
+      apertura.reverse();
+      // Si cambia la preferencia de movimiento, la animación se cancela.
+      await apertura.finished.catch(() => {});
+    }
+    galeriaDialogo.close();
+    galeriaDialogo.classList.remove("cerrando");
+    cerrando = false;
+  }
+  galeriaDialogo.querySelector(".galeria-dialogo__cerrar").addEventListener("click", cerrarGaleria);
+  galeriaDialogo.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    cerrarGaleria();
+  });
+  galeriaDialogo.addEventListener("click", (e) => { if (e.target === galeriaDialogo) cerrarGaleria(); });
+  lista.addEventListener("scroll", () => {
+    const tope = lista.getBoundingClientRect().top + 40;
+    let actual = 0;
+    fotosProceso.forEach((foto, n) => { if (foto.getBoundingClientRect().top <= tope) actual = n; });
+    cuenta.textContent = String(actual + 1).padStart(2, "0") + " / " + fotosProceso.length;
+  }, { passive: true });
 }
