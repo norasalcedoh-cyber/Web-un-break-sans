@@ -3347,3 +3347,7 @@ body .galeria-fila__titulo { letter-spacing: -0.05em !important; word-spacing: 0
 .story .panel .recovery-phases li { grid-template-columns: 1fr auto; }
 .story .panel .proto-link { display: inline; padding: 0; border: 0; border-bottom: 0.18em solid var(--lime); background: none; color: inherit; font: inherit; cursor: inherit; }
 .story .panel .proto-link:hover, .story .panel .proto-link:focus-visible { background: var(--lime); color: #1C1C1C; }
+
+/* Mismo espacio entre título y texto en todas las secciones: el de «Una fuente que responde». */
+.story .panel .section-title { margin-bottom: 1.2rem !important; }
+.story .panel .section-title + * { margin-top: 0 !important; }
