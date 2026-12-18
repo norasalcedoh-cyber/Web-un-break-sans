@@ -3313,3 +3313,29 @@ body .galeria-fila__titulo { letter-spacing: -0.05em !important; word-spacing: 0
 .story .panel.closing .closing-details { margin-top: 1.5rem; }
 .story .panel.closing { justify-content: flex-start; align-content: start; } .story .panel.closing .section-title { margin-top: 3rem; margin-bottom: 0; }
 .story .panel.closing .index { margin-bottom: 0; }
+
+@media (max-width: 680px) {
+  .story .panel {
+    --title-gap: 1rem;
+  }
+
+  .story .panel:is(.page-left, .page-right) .section-title {
+    margin-bottom: 0;
+  }
+
+  .story .panel:is(.page-left, .page-right) .section-title + * {
+    margin-top: var(--title-gap);
+  }
+
+  .story .panel .intro-copy {
+    row-gap: 0;
+  }
+
+  .story .panel .platform-rotator + p {
+    margin-top: var(--title-gap);
+  }
+
+  .story .panel .intro-copy p + p {
+    margin-top: 0.7rem;
+  }
+}
