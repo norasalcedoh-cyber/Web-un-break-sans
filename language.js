@@ -321,7 +321,11 @@ const englishCopy = new Map(Object.entries({
   "En Chrome, abre chrome://extensions y activa el modo de desarrollador.": "In Chrome, open chrome://extensions and enable developer mode.",
   "Abre una de las cinco redes o recarga la pestaña.": "Open one of the five networks or reload the tab.",
   "No necesitas cuenta: todo se queda en tu navegador.": "You don’t need an account: everything stays in your browser.",
-  "No funciona en las apps del móvil.": "It doesn’t work in mobile apps."
+  "No funciona en las apps del móvil.": "It doesn’t work in mobile apps.",
+  "Simulación de un cartel de UN-BREAK en una estación de metro": "UN-BREAK poster in a metro station",
+  "Cartel en el metro": "Metro poster",
+  "Simulación de una tarjeta de UN-BREAK en el bolsillo de un pantalón vaquero": "UN-BREAK card in a jeans pocket",
+  "Tarjeta en el bolsillo": "Pocket card"
 }));
 const spanishCopy = new Map([...englishCopy].map(([es, en]) => [en, es]));
 const languageToggle = document.querySelector(".theme-toggle");
