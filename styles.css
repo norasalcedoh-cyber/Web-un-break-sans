@@ -351,14 +351,14 @@ a {
   font-size: clamp(1.4rem, 7cqw, 5.4rem);
   font-weight: 800;
   letter-spacing: -0.075em;
-  line-height: 1.02;
+  line-height: 1.07;
 }
 
 .panel p {
   font-family: var(--font-secondary);
   margin: 0;
   font-size: clamp(0.905rem, 1.1vw, 1.145rem);
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .section-copy,
@@ -380,7 +380,7 @@ a {
   font-size: clamp(1.05rem, 1.55vw, 1.55rem) !important;
   font-weight: 600;
   letter-spacing: -0.025em;
-  line-height: 1.22 !important;
+  line-height: 1.27 !important;
 }
 
 .intro-mark {
@@ -768,7 +768,7 @@ a {
   font-size: clamp(1.1rem, 1.6vw, 1.7rem) !important;
   font-weight: 600;
   letter-spacing: -0.03em;
-  line-height: 1.25 !important;
+  line-height: 1.3 !important;
 }
 
 .closing-details {
@@ -782,7 +782,7 @@ a {
   max-width: 100%;
   white-space: normal;
   overflow-wrap: anywhere;
-  line-height: 1.4;
+  line-height: 1.45;
   width: fit-content;
   padding: 0.9rem 1.2rem;
   border: 1px solid var(--ink);
@@ -826,7 +826,7 @@ a.install-button:focus-visible {
 .demo-instructions {
   font-family: var(--font-secondary);
   font-size: 0.8rem;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .demo-instructions summary {
@@ -900,7 +900,7 @@ a.install-button:focus-visible {
   font-family: "UN-BREAK", "Plus Jakarta Sans", sans-serif;
   font-size: 8cqw;
   font-weight: normal;
-  line-height: 1;
+  line-height: 1.05;
   letter-spacing: -0.04em;
   white-space: nowrap;
   transition: font-variation-settings 0.12s linear;
@@ -1151,7 +1151,7 @@ a.install-button:focus-visible {
 }
 
 .story .panel p {
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .story .section-copy,
@@ -1162,11 +1162,11 @@ a.install-button:focus-visible {
 
 .story .lead,
 .story .closing-copy {
-  line-height: 1.12 !important;
+  line-height: 1.17 !important;
 }
 
 .story .demo-instructions {
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
 .experiments--text .experiment p + .experiment-tagline {
@@ -1186,7 +1186,7 @@ body * {
 }
 
 .story .panel p {
-  line-height: 1.05 !important;
+  line-height: 1.1 !important;
 }
 
 .story .demo-instructions,
@@ -1316,14 +1316,14 @@ body * {
   font-size: clamp(2rem, 8vw, 3.4rem);
   font-weight: 800;
   letter-spacing: -0.075em;
-  line-height: 1.02;
+  line-height: 1.07;
 }
 
 .signup-intro {
   margin: 0;
   font-family: var(--font-secondary);
   font-size: 0.9rem;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 /* The dialog has two steps: install instructions, then the app choice. */
@@ -1346,7 +1346,7 @@ body * {
   counter-reset: signup-step;
   font-family: var(--font-secondary);
   font-size: 0.85rem;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .signup-steps li {
@@ -1901,7 +1901,7 @@ body.is-prototype-open {
   margin: 0;
   font-size: clamp(2.2rem, 11cqw, 4.5rem);
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.05;
 }
 
 .specimen-comparison {
@@ -1931,7 +1931,7 @@ body.is-prototype-open {
   margin-top: 0.6rem;
   font-family: "UN-BREAK", sans-serif;
   font-size: 6cqw;
-  line-height: 1.2 !important;
+  line-height: 1.25 !important;
   overflow-wrap: anywhere;
 }
 
@@ -1977,7 +1977,7 @@ body.is-prototype-open {
   list-style: none;
   font-family: var(--font-secondary);
   font-size: 0.85rem;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .process-list li {
@@ -2059,7 +2059,7 @@ body.is-prototype-open {
 .info-pasos {
   font-family: var(--font-secondary);
   font-size: 0.85rem;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .infografia-stage .info-intro,
@@ -2103,14 +2103,14 @@ body.is-prototype-open {
   margin: 0.6rem 0 0;
   font-size: 1.5rem;
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.05;
 }
 
 .info-card__time {
   font-size: clamp(2.8rem, 5vw, 4.2rem);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  line-height: 1;
+  line-height: 1.05;
 }
 
 .info-card__text {
@@ -2243,7 +2243,7 @@ body.is-prototype-open {
     clip-path: none;
     white-space: normal;
     font-size: clamp(1.6rem, 3.2vw, 3rem);
-    line-height: 1.1;
+    line-height: 1.15;
   }
 }
 
@@ -2261,7 +2261,7 @@ body.is-prototype-open {
   font-weight: 800;
   letter-spacing: normal !important;
   word-spacing: 0.35em;
-  line-height: 1.2;
+  line-height: 1.25;
   text-decoration: none;
   white-space: nowrap;
   transition: background 0.2s, color 0.2s;
@@ -2901,7 +2901,7 @@ body :is(.fixed-meta, .fixed-meta a, .prototype-trigger, .signup-trigger, .proto
   margin: 0;
   font-family: var(--font-secondary);
   font-size: 0.9rem;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 .signup-note {
   color: var(--black-45);
@@ -3010,10 +3010,10 @@ body :is(.fixed-meta, .fixed-meta a, .prototype-trigger, .signup-trigger, .proto
 .signup-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 
 /* Proceso: texto de apoyo y línea de tiempo */
-.story .panel .process-intro { margin: 0 0 1rem; font-size: 0.975rem; line-height: 1.45 !important; letter-spacing: normal !important; }
+.story .panel .process-intro { margin: 0 0 1rem; font-size: 0.975rem; line-height: 1.5 !important; letter-spacing: normal !important; }
 .story .process--extension .process-list { margin-bottom: 1rem; }
 
-.hitos { margin: 0; padding: 0; list-style: none; font-family: var(--font-secondary); font-size: 0.975rem; line-height: 1.45; }
+.hitos { margin: 0; padding: 0; list-style: none; font-family: var(--font-secondary); font-size: 0.975rem; line-height: 1.5; }
 .hito { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: 0.9rem 0; border-top: 1px solid var(--gray); }
 .hito__cab { display: flex; flex-direction: column; gap: 0.25rem; }
 .hito__fecha { font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.04em !important; }
@@ -3031,7 +3031,7 @@ body :is(.fixed-meta, .fixed-meta a, .prototype-trigger, .signup-trigger, .proto
   .hito__capturas img { height: 3.25rem; }
 }
 
-.story .panel .hito__cuerpo p { line-height: 1.45 !important; }
+.story .panel .hito__cuerpo p { line-height: 1.5 !important; }
 
 /* Ventana de ampliación */
 .visor { max-width: 92vw; max-height: 92vh; padding: 0.8rem; border: 0; border-radius: 14px; background: #D2D2D2; color: #1C1C1C; overflow: auto; }
@@ -3220,7 +3220,7 @@ body:not(.is-intro) .identity .type-controls { opacity: 0; visibility: hidden; t
   font-size: min(6cqw, 1.75rem);
   white-space: nowrap;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.15;
   text-transform: uppercase;
 }
 body .galeria-fila__titulo { letter-spacing: -0.05em !important; word-spacing: 0.12em !important; }
@@ -3270,12 +3270,12 @@ body .galeria-fila__titulo { letter-spacing: -0.05em !important; word-spacing: 0
 /* Proceso de la tipografía: títulos numerados en forma de tabla, sin líneas. */
 .story .panel .hitos-tabla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem 1.6rem; margin: 2rem 0 0; padding: 0; list-style: none; font-family: var(--font-secondary); }
 .story .panel .hitos-tabla li { display: flex; flex-direction: column; gap: 0.35rem; }
-.story .panel .hitos-tabla .hitos-tabla__num { font-size: 0.6875rem !important; font-weight: 700; }
-.story .panel .hitos-tabla .hitos-tabla__titulo { font-size: clamp(1rem, 1.45vw, 1.3rem) !important; font-weight: 700; line-height: 1.1; text-wrap: balance; }
+.story .panel .hitos-tabla .hitos-tabla__num { font-size: 0.6875rem !important; font-weight: 800; }
+.story .panel .hitos-tabla .hitos-tabla__titulo { font-size: clamp(1rem, 1.45vw, 1.3rem) !important; font-weight: 400; line-height: 1.15; text-wrap: balance; }
 .story .panel.process--limits .hitos-tabla {
   width: 100%;
-  grid-auto-rows: 1fr;
-  gap: 1.25rem clamp(1.5rem, 3vw, 3rem);
+  grid-auto-rows: max-content;
+  gap: 1rem clamp(1.5rem, 3vw, 3rem);
   text-align: left;
 }
 .story .panel.process--limits .hitos-tabla li {
@@ -3292,13 +3292,12 @@ body .galeria-fila__titulo { letter-spacing: -0.05em !important; word-spacing: 0
 @media (max-width: 540px) {
   .story .panel.process--limits .hitos-tabla {
     grid-template-columns: 1fr;
-    grid-auto-rows: auto;
   }
 }
 
 /* Cierre: botón de descarga como los demás botones, alineado con los textos y lima al pasar el ratón. */
 .story .panel .closing-details { margin-left: 0; margin-right: auto; justify-items: start; text-align: left; }
-.story .panel a.install-button { justify-self: start; margin-left: 0; display: inline-flex; align-items: center; height: 28px; padding: 0 0.95rem; border: 1px solid var(--text); border-radius: 999px; font-size: 0.62rem; font-weight: 800; line-height: 1; letter-spacing: 0.08em !important; word-spacing: 0.35em !important; white-space: nowrap; }
+.story .panel a.install-button { justify-self: start; margin-left: 0; display: inline-flex; align-items: center; height: 28px; padding: 0 0.95rem; border: 1px solid var(--text); border-radius: 999px; font-size: 0.62rem; font-weight: 800; line-height: 1.05; letter-spacing: 0.08em !important; word-spacing: 0.35em !important; white-space: nowrap; }
 .story .panel a.install-button:hover, .story .panel a.install-button:focus-visible { background: var(--lime); border-color: var(--lime); color: #1C1C1C; }
 .story .panel .closing-details .demo-instructions,
 .story .panel .closing-details .demo-instructions > * {
@@ -3345,8 +3344,21 @@ body .galeria-fila__titulo { letter-spacing: -0.05em !important; word-spacing: 0
 
 /* Recuperación sin columna de orden, y enlace al prototipo. */
 .story .panel .recovery-phases li { grid-template-columns: 1fr auto; }
-.story .panel .proto-link { display: inline; padding: 0; border: 0; border-bottom: 0.18em solid var(--lime); background: none; color: inherit; font: inherit; cursor: inherit; }
-.story .panel .proto-link:hover, .story .panel .proto-link:focus-visible { background: var(--lime); color: #1C1C1C; }
+.diagnostic-copy {
+  color: color-mix(in srgb, var(--text) 68%, var(--surface));
+}
+.diagnostic-copy::before, .diagnostic-copy::after {
+  color: var(--lime);
+  font: bold 2.4em/0 Arial, sans-serif;
+  vertical-align: -0.43em;
+}
+.diagnostic-copy::before { content: "*\2060"; margin-right: 0.08em; }
+.diagnostic-copy::after { content: "\2060*"; margin-left: 0.08em; }
+.diagnostic-callout .proto-link {
+  display: block;
+  margin-top: 0.85rem;
+  text-transform: uppercase;
+}
 
 /* Mismo espacio entre título y texto en todas las secciones: el de «Una fuente que responde». */
 .story .panel .section-title { margin-bottom: 1.2rem !important; }
