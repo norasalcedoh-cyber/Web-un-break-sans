@@ -1,22 +1,3 @@
-/* IMÁGENES Y VÍDEO DISPONIBLES
-   Vídeos del prototipo: <app>-phone.mp4 y <app>-desktop.mp4, con app = instagram, tiktok, x, facebook o youtube.
-   Cuando copies un archivo en la carpeta img/, escribe aquí su nombre.
-   Ejemplo: const MEDIOS = ["instagram-phone.mp4", "instagram-desktop.mp4"];
-   Mientras no esté en la lista, se ve un hueco gris y no se pide nada (sin errores 404). */
-const MEDIOS = ["instagram-desktop.mp4", "tiktok-desktop.mp4", "x-desktop.mp4", "facebook-desktop.mp4", "youtube-desktop.mp4",
-  "instagram-phone.mp4", "tiktok-phone.mp4", "facebook-phone.mp4", "youtube-phone.mp4", "x-phone.mp4"];
-document.querySelectorAll("[data-src]").forEach((medio) => {
-  const nombre = medio.dataset.src.split("/").pop();
-  if (!MEDIOS.includes(nombre)) return;
-  const etiqueta = medio.nextElementSibling;
-  medio.addEventListener("error", () => { medio.hidden = true; etiqueta.hidden = false; });
-  medio.src = medio.dataset.src;
-  medio.hidden = false;
-  etiqueta.hidden = true;
-  if (medio.tagName === "VIDEO") { medio.controls = true; medio.play().catch(() => {}); }
-});
-
-const panels = [...document.querySelectorAll(".panel")];
 const nextButton = document.querySelector(".axis-symbol");
 const topMeta = document.querySelector(".fixed-meta");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -484,9 +465,7 @@ function movePlatform() {
   platformWords[platformIndex].classList.remove("is-leaving");
   revealPlatform();
   placePlatform();
-  platformTimer = setTimeout(() => {
-    platformTimer = setTimeout(movePlatform, PLATFORM_HOLD);
-  }, PLATFORM_MOVE);
+  platformTimer = setTimeout(movePlatform, PLATFORM_MOVE + PLATFORM_HOLD);
 }
 
 function revealPlatform() {
@@ -535,7 +514,7 @@ function showApp(app) {
     const active = screen.dataset.app === app;
     screen.hidden = !active;
     const video = screen.querySelector("video");
-    if (!video || video.hidden) return;
+    if (!video) return;
     if (active) video.play().catch(() => {});
     else video.pause();
   });
@@ -584,17 +563,17 @@ document.addEventListener("click", (event) => {
 });
 showApp("instagram");
 
-// Capturas del proceso: se amplían en una ventana, con tamaño limitado, en vez de abrirse a pantalla completa.
+// Mockups: se amplían en una ventana, con tamaño limitado, en vez de abrirse a pantalla completa.
 const visor = document.querySelector(".visor");
 const visorImg = visor.querySelector(".visor__img");
 const visorPie = visor.querySelector(".visor__pie");
-document.querySelectorAll(".hito__capturas a, .calle__fotos a").forEach((enlace) => {
+document.querySelectorAll(".calle__fotos a").forEach((enlace) => {
   enlace.addEventListener("click", (event) => {
     event.preventDefault();
     const miniatura = enlace.querySelector("img");
     visorImg.src = enlace.href;
     visorImg.alt = miniatura.alt;
-    visorPie.textContent = enlace.querySelector(".hito__pie, .calle__pie").textContent;
+    visorPie.textContent = enlace.querySelector(".calle__pie").textContent;
     visor.showModal();
   });
 });
@@ -698,7 +677,7 @@ function programar() {
 // Galería del proceso: la fila se tiñe de lima y se abre un panel con todas las capturas.
 const galeriaFila = document.querySelector(".galeria-fila");
 const galeriaDialogo = document.getElementById("galeria-proceso");
-if (galeriaFila && galeriaDialogo) {
+{
   const lista = galeriaDialogo.querySelector(".galeria-dialogo__lista");
   const cuenta = galeriaDialogo.querySelector(".galeria-dialogo__cuenta");
   const fotosProceso = [...lista.children];
