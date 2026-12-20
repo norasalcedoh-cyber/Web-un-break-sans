@@ -2621,7 +2621,8 @@ body .sim__muestra { letter-spacing: -0.08em !important; }
 /* La asta de la «p» sale por la izquierda con KERN alto: ni la tarjeta ni la muestra deben recortarla */
 .story .panel .experiments--text .experiment { overflow: visible !important; }
 .story .panel .sim__muestra { margin: 0 0 0.9rem !important; padding: 0 !important; overflow: visible !important; }
-.story .panel .sim:has(input[data-axis="KERN"]) .sim__muestra { margin-left: 0.2em !important; }
+/* «pq» arranca alineada con las demás y solo se aparta a medida que KERN la desplaza a la izquierda. */
+.story .panel .sim:has(input[data-axis="KERN"]) .sim__muestra { margin-left: calc(0.2em * var(--nivel, 0)) !important; }
 
 /* Portátil con la proporción de las grabaciones (≈ 2,2:1), sin franjas negras */
 .demo-laptop__lid { aspect-ratio: auto; }
@@ -2923,3 +2924,19 @@ body .galeria-fila__titulo { letter-spacing: -0.05em !important; word-spacing: 0
 /* Mismo espacio entre título y texto en todas las secciones: el de «Una fuente que responde». */
 .story .panel .section-title { margin-bottom: 1.2rem !important; }
 .story .panel .section-title + * { margin-top: 0 !important; }
+
+/* Límites (01-04) y siguientes pasos (05-06): cada grupo con su rótulo en gris. */
+.story .panel .hitos-grupo { align-self: flex-start; margin: 0; padding: 0; color: #5C5C5C; font-family: var(--font-secondary); font-size: 0.6875rem !important; font-weight: 800; line-height: 1; text-transform: uppercase; }
+.story .panel.process--limits .hitos-grupo + .hitos-tabla { margin-top: 0.9rem; }
+.story .panel.process--limits .hitos-tabla + .hitos-grupo { margin-top: 1.8rem; }
+
+/* Cómo se rompe: número, título, texto y muestra comparten filas para que cada pareja quede a la misma altura. */
+@media (min-width: 681px) {
+  .story .experiments--text .experiment { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; }
+}
+
+/* Cierre: volver arriba a la izquierda y el portfolio en la esquina derecha, en la misma línea. */
+.story .end-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 1rem; align-self: stretch; margin-top: auto; }
+
+/* Aclaración informativa: un gris más suave que el texto. */
+.story .panel .section-copy .nota-aprox { color: #5C5C5C; }

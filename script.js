@@ -588,6 +588,7 @@ document.querySelectorAll(".sim").forEach((sim) => {
     muestra.style.fontVariationSettings = `"${input.dataset.axis}" ${input.value}`;
     valor.value = input.value;
     input.style.setProperty("--fill", input.value + "%");
+    muestra.style.setProperty("--nivel", input.value / 100);
   };
   input.addEventListener("input", actualizar);
   actualizar();
