@@ -250,6 +250,10 @@ const englishCopy = new Map(Object.entries({
   "Siguientes pasos": "Next steps",
   "Aproximación de datos estimados para poder trabajar con fluidez.": "Approximate, estimated data so the work can flow smoothly.",
   "SOBRE EL CREADOR ↗": "ABOUT THE CREATOR ↗",
+  "Simulación de un código QR de UN-BREAK pintado con plantilla en la acera": "UN-BREAK QR code stencilled on a pavement",
+  "Plantilla en la acera": "Pavement stencil",
+  "Simulación de un cartel lima de UN-BREAK con un código QR en un poste de la calle": "Lime UN-BREAK poster with a QR code on a street post",
+  "Cartel en un poste": "Poster on a street post",
 }));
 const spanishCopy = new Map([...englishCopy].map(([es, en]) => [en, es]));
 const languageToggle = document.querySelector(".theme-toggle");
