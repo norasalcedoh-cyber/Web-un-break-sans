@@ -152,8 +152,6 @@ const englishCopy = new Map(Object.entries({
   "Marquesina": "Bus shelter",
   "Simulación de una mano sujetando una tarjeta translúcida de UN-BREAK": "Hand holding a translucent UN-BREAK card",
   "Tarjeta translúcida": "Translucent card",
-  "Simulación de dos montones de tarjetas de visita de UN-BREAK": "Two stacks of UN-BREAK business cards",
-  "Tarjetas de visita": "Business cards",
   "Elegir imagen": "Choose image",
   "Mostrar la información": "Show information",
   "Instagram en el móvil: la letra se rompe al hacer scroll": "Instagram on mobile: letters break apart as you scroll",
